@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT 真题词汇训练</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #f5f4f0;
+    --bg-tertiary: #f0efe9;
+    --text: #1a1a18;
+    --text-secondary: #6b6b66;
+    --text-tertiary: #9b9b96;
+    --border: rgba(0,0,0,0.12);
+    --border-strong: rgba(0,0,0,0.22);
+    --accent: #1D9E75;
+    --accent-light: #E1F5EE;
+    --accent-border: #9FE1CB;
+    --accent-dark: #0F6E56;
+    --amber: #EF9F27;
+    --amber-light: #FAEEDA;
+    --amber-dark: #854F0B;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a;
+      --bg-secondary: #252523;
+      --bg-tertiary: #2c2c2a;
+      --text: #f0efe9;
+      --text-secondary: #a0a09a;
+      --text-tertiary: #6a6a66;
+      --border: rgba(255,255,255,0.10);
+      --border-strong: rgba(255,255,255,0.20);
+      --accent: #5DCAA5;
+      --accent-light: #04342C;
+      --accent-border: #085041;
+      --accent-dark: #9FE1CB;
+      --amber: #FAC775;
+      --amber-light: #412402;
+      --amber-dark: #FAC775;
+    }
+  }
+
+  body {
+    font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    background: var(--bg-tertiary);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 4rem;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .logo { font-size: 20px; font-weight: 600; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .header-sub { font-size: 12px; color: var(--text-tertiary); }
+
+  /* Stats */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+  .stat {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .stat-n { font-size: 24px; font-weight: 600; color: var(--text); }
+  .stat-l { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 1.25rem;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: 4px;
+  }
+  .tab {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: var(--radius);
+    transition: all 0.15s;
+  }
+  .tab.active {
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  /* Section */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Filter chips */
+  .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip {
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    border: 0.5px solid var(--border-strong);
+    cursor: pointer;
+    background: var(--bg);
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip.on { background: var(--accent-light); border-color: var(--accent-border); color: var(--accent-dark); font-weight: 500; }
+  .chip.hi { border-color: var(--amber); }
+  .chip.hi.on { background: var(--amber-light); border-color: var(--amber); color: var(--amber-dark); }
+
+  /* Word list */
+  .word-list { display: grid; gap: 5px; max-height: 480px; overflow-y: auto; padding-right: 2px; }
+  .word-list::-webkit-scrollbar { width: 4px; }
+  .word-list::-webkit-scrollbar-track { background: transparent; }
+  .word-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+  .word-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s;
+  }
+  .word-row:hover { border-color: var(--border-strong); }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .dot-new { background: #c0bfb8; }
+  .dot-learning { background: var(--accent); }
+  .dot-known { background: #639922; }
+  .word-en { font-weight: 500; font-size: 14px; color: var(--text); min-width: 150px; }
+  .word-zh { font-size: 13px; color: var(--text-secondary); flex: 1; }
+  .freq-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+  .freq-1 { background: var(--bg-secondary); color: var(--text-tertiary); }
+  .freq-2 { background: var(--accent-light); color: var(--accent-dark); }
+  .freq-3 { background: var(--amber-light); color: var(--amber-dark); }
+
+  /* Flashcard */
+  .card-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .flash-progress { font-size: 13px; color: var(--text-secondary); }
+  .flashcard {
+    width: 100%;
+    min-height: 230px;
+    background: var(--bg);
+    border: 0.5px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    transition: transform 0.1s, box-shadow 0.1s;
+    user-select: none;
+  }
+  .flashcard:active { transform: scale(0.99); }
+  .card-meta { position: absolute; top: 12px; right: 14px; font-size: 11px; color: var(--text-tertiary); }
+  .card-freq-badge {
+    position: absolute; top: 12px; left: 14px;
+    font-size: 11px; padding: 2px 8px; border-radius: 10px;
+  }
+  .card-word { font-size: 34px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .card-hint { font-size: 13px; color: var(--text-tertiary); }
+  .card-meaning { font-size: 16px; color: var(--text); line-height: 1.7; }
+  .card-example {
+    font-size: 13px; color: var(--text-secondary);
+    font-style: italic;
+    border-left: 2px solid var(--accent);
+    padding-left: 12px;
+    text-align: left;
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+  .card-btns { display: flex; gap: 8px; width: 100%; }
+  .card-btn {
+    flex: 1; padding: 11px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border-strong);
+    cursor: pointer; font-size: 13px; font-weight: 500;
+    background: var(--bg); color: var(--text-secondary);
+    transition: background 0.15s;
+  }
+  .card-btn:hover { background: var(--bg-secondary); }
+  .btn-no { border-color: #F0997B !important; color: #993C1D !important; }
+  .btn-blur { border-color: var(--amber) !important; color: var(--amber-dark) !important; }
+  .btn-yes { border-color: var(--accent-border) !important; color: var(--accent-dark) !important; }
+  .flip-tip { font-size: 12px; color: var(--text-tertiary); }
+
+  /* Quiz */
+  .quiz-area { display: flex; flex-direction: column; gap: 12px; }
+  .quiz-intro { font-size: 14px; color: var(--text-secondary); }
+  .quiz-question { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.6; padding: 14px 16px; background: var(--bg-secondary); border-radius: var(--radius); border-left: 3px solid var(--accent); }
+  .quiz-options { display: grid; gap: 8px; }
+  .quiz-opt {
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border-strong);
+    cursor: pointer; font-size: 14px; color: var(--text);
+    background: var(--bg); text-align: left;
+    transition: border-color 0.15s, background 0.15s;
+    line-height: 1.5;
+  }
+  .quiz-opt:hover { border-color: var(--accent); background: var(--bg-secondary); }
+  .quiz-opt.correct { border-color: var(--accent) !important; background: var(--accent-light) !important; color: var(--accent-dark) !important; }
+  .quiz-opt.wrong { border-color: #F0997B !important; background: var(--coral-light, #FAECE7) !important; color: #993C1D !important; }
+  .quiz-feedback {
+    padding: 12px 14px; border-radius: var(--radius);
+    font-size: 14px; line-height: 1.6;
+  }
+  .fb-correct { background: var(--accent-light); color: var(--accent-dark); border: 0.5px solid var(--accent-border); }
+  .fb-wrong { background: #FAECE7; color: #993C1D; border: 0.5px solid #F5C4B3; }
+
+  /* Buttons */
+  .primary-btn {
+    padding: 11px 20px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 14px; cursor: pointer; font-weight: 500;
+    transition: opacity 0.15s;
+  }
+  .primary-btn:hover { opacity: 0.88; }
+  .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .ghost-btn {
+    padding: 9px 16px;
+    border: 0.5px solid var(--border-strong);
+    background: var(--bg); border-radius: var(--radius);
+    cursor: pointer; font-size: 13px; color: var(--text-secondary);
+    transition: background 0.15s;
+  }
+  .ghost-btn:hover { background: var(--bg-secondary); }
+  .loading-text { color: var(--text-secondary); font-size: 13px; font-style: italic; }
+
+  /* Progress */
+  .prog-summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 1rem; }
+  .prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .prog-label { font-size: 13px; color: var(--text-secondary); min-width: 80px; }
+  .prog-bar-wrap { flex: 1; height: 7px; background: var(--bg-secondary); border-radius: 4px; overflow: hidden; }
+  .prog-bar { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+  .prog-n { font-size: 13px; color: var(--text); min-width: 44px; text-align: right; }
+  .section-label {
+    font-size: 11px; font-weight: 500; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .empty-state { padding: 1rem; color: var(--text-secondary); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="logo">SAT <span>真题词汇</span></div>
+    <div class="header-sub">Bluebook · 23年 · 24年真题</div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-n" id="s-total">0</div><div class="stat-l">词汇总量</div></div>
+    <div class="stat"><div class="stat-n" id="s-known">0</div><div class="stat-l">已掌握</div></div>
+    <div class="stat"><div class="stat-n" id="s-streak">0</div><div class="stat-l">今日连击</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('browse')">词库</button>
+    <button class="tab" onclick="switchTab('flash')">闪卡</button>
+    <button class="tab" onclick="switchTab('quiz')">AI出题</button>
+    <button class="tab" onclick="switchTab('progress')">进度</button>
+  </div>
+
+  <!-- Browse -->
+  <div id="tab-browse" class="section active">
+    <div class="filter-row" id="browse-src-filters"></div>
+    <div class="filter-row">
+      <div class="chip on" onclick="setStatus(this,'all')" data-st="all">全部</div>
+      <div class="chip" onclick="setStatus(this,'new')" data-st="new">未学</div>
+      <div class="chip" onclick="setStatus(this,'learning')" data-st="learning">复习中</div>
+      <div class="chip" onclick="setStatus(this,'known')" data-st="known">已掌握</div>
+      <div class="chip hi" onclick="setStatus(this,'multi')" data-st="multi">⭐ 多次出现</div>
+    </div>
+    <div class="word-list" id="word-list"></div>
+  </div>
+
+  <!-- Flash -->
+  <div id="tab-flash" class="section">
+    <div class="filter-row" id="flash-src-filters"></div>
+    <div class="card-wrap">
+      <div class="flash-progress" id="flash-progress">选择来源后自动开始</div>
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="card-meta" id="card-meta"></div>
+        <div class="card-freq-badge" id="card-freq-badge"></div>
+        <div class="card-word" id="card-word">选择词汇来源</div>
+        <div class="card-hint" id="card-hint">点击卡片翻面查看释义</div>
+        <div class="card-meaning" id="card-meaning" style="display:none"></div>
+      </div>
+      <div class="flip-tip">点击卡片翻面 · 自评后自动下一张</div>
+      <div class="card-btns" id="card-btns" style="display:none">
+        <button class="card-btn btn-no" onclick="rateCard(0)">✗ 不会</button>
+        <button class="card-btn btn-blur" onclick="rateCard(1)">～ 模糊</button>
+        <button class="card-btn btn-yes" onclick="rateCard(2)">✓ 掌握</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div id="tab-quiz" class="section">
+    <div class="quiz-area" id="quiz-area">
+      <div class="quiz-intro">AI根据真题词汇生成SAT风格练习题（同义替换 / 填空 / 语境理解）</div>
+      <div class="filter-row" id="quiz-src-filters"></div>
+      <button class="primary-btn" id="gen-btn" onclick="generateQuiz()">生成练习题 →</button>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div id="tab-progress" class="section">
+    <div id="progress-section"></div>
+  </div>
+
+</div>
+
+<script>
+// =============================================
+// VOCABULARY DATA
+// =============================================
+const VOCAB_RAW = [
+  {w:"eclipse",m:"n. 日食/月食；黯然失色；v. 遮住……的光，使黯然失色",s:["24_12","24_08","24_10","23_12","23_11","23_10","23_03","bluebook_E"]},
+  {w:"repudiate",m:"v. 拒绝，否定，驳斥；与……断绝关系",s:["24_08","24_11","24_10","23_12","23_11","23_10","23_06","23_03","bluebook_H"]},
+  {w:"exploit",m:"v. 剥削，压榨；开发，开拓；n. 辉煌的业绩",s:["24_12","24_10","23_11","23_10","23_08","bluebook_H"]},
+  {w:"ambivalence",m:"n. 矛盾心理；好恶相克",s:["24_12","24_11","23_11","23_10","bluebook_H"]},
+  {w:"engender",m:"v. 产生；引起",s:["24_08","24_11","23_11","23_10","23_08","23_06"]},
+  {w:"sporadic",m:"adj. 不定时发生的；零星的；分散的",s:["24_10","24_11","23_11","23_08","23_06"]},
+  {w:"constrict",m:"v. 约束，收缩，妨碍",s:["24_08","23_11","23_08","23_05","23_03"]},
+  {w:"palpable",m:"adj. 明显的，易觉察的，可触知的",s:["24_08","24_11","23_12","23_10","23_03"]},
+  {w:"inconsequential",m:"adj. 不重要的，微不足道的",s:["24_08","23_12","23_11","23_08","23_06"]},
+  {w:"preliminary",m:"adj. 初步的，预备的；n. 预赛；初试",s:["24_10","24_08","23_11","23_08","23_06"]},
+  {w:"convene",m:"v. 集合，召集，召唤",s:["24_12","24_08","23_12","23_10","23_06"]},
+  {w:"misconstrue",m:"v. 误解，曲解",s:["24_06","23_11","23_08"]},
+  {w:"prevail",m:"v. 战胜；流行，普遍存在",s:["24_12","24_11","23_03","bluebook_H"]},
+  {w:"scrutinize",m:"v. 详细检查，仔细察看",s:["24_06","23_12","23_05"]},
+  {w:"conventional",m:"adj. 传统的，惯用的；普通的，常规的",s:["24_10","24_08","23_03"]},
+  {w:"monetize",m:"vt. 货币化；商业变现",s:["23_11","23_08","23_06","23_05"]},
+  {w:"validate",m:"v. 使……生效，使合法化；证明正确",s:["24_11","24_10","23_11","bluebook_H","bluebook_E"]},
+  {w:"induce",m:"vt. 引导，劝诱；诱导；感应",s:["23_11","23_08","23_05"]},
+  {w:"synopsis",m:"n. 摘要，概要",s:["23_11","23_08","23_05"]},
+  {w:"supplant",m:"v. 代替；排挤掉",s:["23_11","23_10","23_08"]},
+  {w:"accentuate",m:"v. 强调；重读",s:["24_08","23_06","23_11"]},
+  {w:"rectify",m:"v. 纠正；修复；改正",s:["24_08","23_11","24_05","23_03"]},
+  {w:"refute",m:"vt. 驳斥；反驳",s:["24_11","23_11","24_03"]},
+  {w:"appease",m:"v. 抚慰，安抚；平息",s:["24_11","23_05"]},
+  {w:"counteract",m:"v. 抵消；中和；阻碍",s:["24_05","23_06","23_11"]},
+  {w:"vindicate",m:"vt. 证明……无辜；为……辩护",s:["23_03","23_05","23_06"]},
+  {w:"spurious",m:"adj. 假的，伪造的，欺骗的",s:["24_10","23_11","23_10","23_03"]},
+  {w:"amplify",m:"v. 放大；扩大；增强；详述",s:["23_05","24_06"]},
+  {w:"confound",m:"v. 使混淆，使混乱；挫败",s:["24_11","23_05"]},
+  {w:"substantiate",m:"v. 证实；使实体化",s:["24_03","23_05","23_03"]},
+  {w:"reverberate",m:"v. 弹回，起回声，使回荡",s:["23_03","23_11"]},
+  {w:"precursor",m:"n. 先兆，先驱，前体",s:["24_03","23_05"]},
+  {w:"underscore",m:"v. 强调，加强，划线于……下",s:["24_12","24_11","bluebook_H"]},
+  {w:"overshadow",m:"v. 遮蔽，使显得不重要",s:["24_12","24_11","24_03","bluebook_H"]},
+  {w:"meticulous",m:"adj. 谨小慎微的；一丝不苟的",s:["23_05","24_03","bluebook_H"]},
+  {w:"disparate",m:"adj. 迥然不同的；无法比较的",s:["23_11","bluebook_H"]},
+  {w:"intricate",m:"adj. 错综复杂的；复杂精细的",s:["bluebook_E","bluebook_H","23_05","24_08"]},
+  {w:"pragmatic",m:"adj. 实际的，注重实效的",s:["bluebook_E","bluebook_H"]},
+  {w:"resilient",m:"adj. 有弹性的；有复原力的；适应能力强的",s:["23_12","bluebook_E","bluebook_H"]},
+  {w:"annotate",m:"v. 注释，评注",s:["24_10","bluebook_H"]},
+  {w:"disengage",m:"v. 分开；解脱，摆脱",s:["24_10","bluebook_H"]},
+  {w:"antagonistic",m:"adj. 敌对的；对抗性的",s:["23_12","bluebook_H"]},
+  {w:"exactitude",m:"n. 正确，精密，精确，严格",s:["23_12","bluebook_H"]},
+  {w:"precarious",m:"adj. 危险的，不稳定的",s:["23_12","bluebook_H"]},
+  {w:"buttress",m:"n. 扶壁，拱壁；v. 支持，加强",s:["23_03","23_12","bluebook_H"]},
+  {w:"enduring",m:"adj. 持久的，不朽的；能忍受的",s:["24_06","bluebook_H"]},
+  {w:"epitomize",m:"v. 摘要；化身；成为……的缩影",s:["bluebook_H","23_05"]},
+  {w:"preclude",m:"v. 阻止，妨碍",s:["bluebook_H","23_03"]},
+  {w:"manifest",m:"adj. 显然的；v. 显示，显露",s:["24_10","23_12","bluebook_H"]},
+  {w:"nuance",m:"n. 细微差别",s:["bluebook_E","23_05"]},
+  {w:"circumvent",m:"v. 用计避免，规避",s:["24_06","bluebook_E"]},
+  {w:"obscure",m:"v. 隐藏，（使）模糊；adj. 不清楚的",s:["bluebook_E","bluebook_H","23_06"]},
+  {w:"indigenous",m:"adj. 土生土长的，本土的",s:["bluebook_E","23_03"]},
+  {w:"authenticity",m:"n. 真实性",s:["bluebook_E","bluebook_H"]},
+  {w:"hoax",m:"n. 骗局；恶作剧",s:["bluebook_E","bluebook_H"]},
+  {w:"mitigate",m:"v. 减轻，缓和",s:["24_10","23_12","23_03"]},
+  {w:"presuppose",m:"v. 预先假定；预料为必要的条件",s:["24_10","23_10"]},
+  {w:"corroborate",m:"v. 支持或证实，强化",s:["24_06","23_12","23_03"]},
+  {w:"discount",m:"v. 认为……不重要；打折；n. 折扣",s:["24_06","23_05","bluebook_H"]},
+  {w:"magnify",m:"v. 放大，扩大；夸大，夸张",s:["24_06","23_05","24_05"]},
+  {w:"underestimate",m:"v. 低估；对……估计不足",s:["24_06","bluebook_E","bluebook_H"]},
+  {w:"conjecture",m:"n. 推测；猜想；v. 推测；揣摩",s:["23_08","bluebook_E"]},
+  {w:"prestige",m:"n. 声望，威望，威信",s:["23_12","23_03"]},
+  {w:"incorporate",m:"v. 包含；使并入；合并",s:["23_10","23_03"]},
+  {w:"affinity",m:"n. 亲近；近似，类似关系；吸引力",s:["23_06","23_12"]},
+  {w:"overreach",m:"v. 做事过头；（靠狡诈）取胜",s:["24_12","23_03"]},
+  {w:"fluctuate",m:"v. 波动；起伏；涨落",s:["24_12","24_03"]},
+  {w:"postulate",m:"v. 假定……是真的；n. 假定，基本条件",s:["24_12","bluebook_H"]},
+  {w:"sanction",m:"n. 批准；制裁，处罚；v. 批准，认可",s:["24_12","bluebook_H"]},
+  {w:"rationalize",m:"vt. 合理地说明，使合理化",s:["24_12","bluebook_H"]},
+  {w:"ameliorate",m:"v. 改善，减轻（痛苦等），改良",s:["23_08","bluebook_H"]},
+  {w:"fabricate",m:"v. 伪造，捏造；制造",s:["bluebook_E","23_03"]},
+  {w:"reciprocate",m:"v. 互给；酬答；互换；报答",s:["bluebook_H","24_10"]},
+  {w:"amorphous",m:"adj. 无定形的；无组织的；非晶形的",s:["24_11","23_08","24_08"]},
+  {w:"affecting",m:"adj. 感人的；动人的",s:["24_03","23_05"]},
+  {w:"illustrate",m:"v. （用示例、图画等）说明，解释",s:["bluebook_E","bluebook_H"]},
+  {w:"conceal",m:"v. 隐藏，隐瞒，掩盖",s:["24_12","24_03","bluebook_H"]},
+  {w:"prioritize",m:"v. 优先考虑；把……区分优先次序",s:["24_12","24_03"]},
+  {w:"discern",m:"v. 辨别；识别；看出；觉察出",s:["24_12","24_10","23_10"]},
+  {w:"augment",m:"v. 增加；助长；扩大；提高",s:["24_12","23_10","23_08"]},
+  {w:"constrain",m:"v. 约束；限制；强迫",s:["24_12","24_03"]},
+  {w:"belie",m:"v. 显示（某事）不正确；掩饰",s:["24_12","24_11"]},
+  {w:"forestall",m:"v. 领先；占先一步；先发制人，阻止",s:["24_12","24_11"]},
+  {w:"conspicuous",m:"adj. 显著的，显眼的，出众的",s:["23_12","24_06"]},
+  {w:"insuperable",m:"adj. 难以克服的，无敌的",s:["23_06","23_11"]},
+  {w:"irreproachable",m:"adj. 不可指责的；无过失的",s:["23_06","23_11"]},
+  {w:"conjecture",m:"n. 推测；猜想；v. 推测；揣摩",s:["23_08","bluebook_E","24_08"]},
+  {w:"disseminate",m:"v. 宣传，传播；散布",s:["24_06"]},
+  {w:"arcane",m:"adj. 神秘的；秘传的；晦涩难解的",s:["24_06"]},
+  {w:"defunct",m:"adj. 已故的，不复存在的；不再使用的",s:["24_06"]},
+  {w:"ubiquitous",m:"adj. 普遍存在的；无所不在的",s:["24_06"]},
+  {w:"disparage",m:"v. 蔑视；贬损",s:["24_06"]},
+  {w:"outstrip",m:"v. 比……优越，胜过",s:["24_06"]},
+  {w:"stymie",m:"v. 从中作梗，阻挠；妨碍",s:["24_06"]},
+  {w:"nullify",m:"v. 使无效，废弃，取消",s:["24_06"]},
+  {w:"denigrate",m:"v. 抹黑，贬低",s:["24_06"]},
+  {w:"extraneous",m:"adj. 外来的；无关的",s:["24_06"]},
+  {w:"originality",m:"n. 创造性；独创性",s:["24_08","24_06"]},
+  {w:"precipitate",m:"adj. 仓促的，迅猛的；v. 促成，加速",s:["23_06","24_06"]},
+  {w:"endure",m:"v. 忍受，容忍；持久，持续",s:["23_06","24_06"]},
+  {w:"denounce",m:"v. 谴责，斥责；告发",s:["23_05","24_06"]},
+  {w:"ambiguous",m:"adj. 含糊不清的；模棱两可的",s:["24_12","24_11"]},
+  {w:"incongruous",m:"adj. 不调和的，不相称的",s:["24_11","24_05"]},
+  {w:"irrefutable",m:"adj. 不能反驳的；不可否认的",s:["24_11","23_10"]},
+  {w:"understated",m:"adj. 不夸张的；朴素的；简朴的",s:["24_11","23_03"]},
+  {w:"pretentious",m:"adj. 做作的，自命不凡的，炫耀的",s:["24_11","24_10"]},
+  {w:"provocative",m:"adj. 挑衅的，煽动的，刺激的",s:["24_11","24_03"]},
+  {w:"mandatory",m:"adj. 命令的，强制性的；法定的",s:["24_11","bluebook_E"]},
+  {w:"disregard",m:"v. 不理会；漠视；忽视",s:["24_11"]},
+  {w:"indoctrinate",m:"v. 灌输思想",s:["24_11"]},
+  {w:"precedent",m:"n. 先例，范例；惯例；传统",s:["24_11","24_08"]},
+  {w:"transpose",m:"vt. 调换；颠倒顺序；移项",s:["24_11","24_03","23_03"]},
+  {w:"entail",m:"vt. 使必需；牵涉；n. 限定继承权",s:["24_11","24_03"]},
+  {w:"accumulate",m:"v. 积攒，积累；聚积",s:["24_11"]},
+  {w:"thrive",m:"vi. 繁荣，兴旺；茁壮成长",s:["24_11"]},
+  {w:"accelerate",m:"v. 加速，增长",s:["24_11"]},
+  {w:"permissible",m:"adj. 容许的；许可的",s:["24_11"]},
+  {w:"infeasible",m:"adj. 不可实行的；行不通的",s:["24_11"]},
+  {w:"fraudulent",m:"adj. 欺诈的，欺骗性的",s:["24_11"]},
+  {w:"authentic",m:"adj. 真正的；真实的；可靠的",s:["24_11"]},
+  {w:"undermine",m:"vt. 暗中破坏；逐渐削弱",s:["24_11"]},
+  {w:"exaggerate",m:"v. 夸大，夸张",s:["24_11"]},
+  {w:"prolific",m:"adj. 多育的，多产的；丰富的，富饶的",s:["24_11"]},
+  {w:"subtlety",m:"n. 微妙；敏锐；狡猾",s:["24_11"]},
+  {w:"sophistication",m:"n. 老于世故，老练；复杂性",s:["24_11"]},
+  {w:"innovation",m:"n. 创新，革新；新事物，新方法",s:["24_11"]},
+  {w:"continuity",m:"n. 连续性；镜头的连接",s:["24_11"]},
+  {w:"equivocal",m:"adj. 模棱两可的，不明确的，可疑的",s:["24_08","23_11"]},
+  {w:"contentious",m:"adj. 好辩的，爱争论的；有争议的",s:["24_08","24_10"]},
+  {w:"ineffectual",m:"adj. 无效的；无益的；无能的",s:["24_08","24_03"]},
+  {w:"arduous",m:"adj. 艰巨的；努力的；陡峭的",s:["24_08"]},
+  {w:"ambivalent",m:"adj. 矛盾的；摇摆不定的",s:["24_08"]},
+  {w:"eccentric",m:"adj. 古怪的，怪僻的；离心的",s:["24_08"]},
+  {w:"compulsory",m:"adj. 强制的，义务的；必修的",s:["24_08"]},
+  {w:"nebulous",m:"adj. 朦胧的；星云的；模糊不清的",s:["24_08"]},
+  {w:"efficacy",m:"n. 功效，效力",s:["24_08"]},
+  {w:"unprecedented",m:"adj. 前所未有的，空前的",s:["24_08"]},
+  {w:"commend",m:"v. 称赞；推荐；委托保管",s:["24_08"]},
+  {w:"inconclusive",m:"adj. 非决定性的；不确定的；无说服力的",s:["24_08"]},
+  {w:"summation",m:"n. 总结；加法；总和",s:["24_08"]},
+  {w:"counterfactual",m:"adj. 反事实的（指在不同条件下有可能发生但违反事实）",s:["24_08"]},
+  {w:"analogical",m:"adj. 类似的；类推的",s:["24_08"]},
+  {w:"reprieve",m:"v. 缓期执行（尤指死刑），暂时缓解；n. 死缓",s:["24_08"]},
+  {w:"oddity",m:"n. 古怪；奇异；怪人；怪事",s:["24_08"]},
+  {w:"meager",m:"adj. 瘦的；贫乏的；粗劣的；少量的",s:["24_08"]},
+  {w:"aesthetics",m:"n. 美学，美的哲学",s:["24_08"]},
+  {w:"satiate",m:"v. 使饱足，生腻；adj. 饱足的",s:["23_10"]},
+  {w:"venerate",m:"v. 崇敬，敬仰",s:["23_10"]},
+  {w:"bereft",m:"adj. 失去亲人的；缺乏的",s:["23_10"]},
+  {w:"orthodox",m:"adj. 正统的；传统的，保守的",s:["24_08","23_10"]},
+  {w:"myriad",m:"n. 无数；极大数量；adj. 无数的",s:["23_10"]},
+  {w:"scrupulous",m:"adj. 小心谨慎的；一丝不苟的",s:["23_10"]},
+  {w:"advocate",m:"v. 提倡，主张；n. 倡导者",s:["23_11"]},
+  {w:"delusional",m:"adj. 妄想的",s:["23_11"]},
+  {w:"hypothesis",m:"n. 假说；假设",s:["23_11"]},
+  {w:"mourn",m:"v. 哀悼，哀伤",s:["23_11"]},
+  {w:"profane",m:"adj. 亵渎神圣的，不敬的，粗俗的",s:["23_11"]},
+  {w:"promulgate",m:"v. 传播；颁布；发表",s:["23_11"]},
+  {w:"pugnacious",m:"adj. 好斗的",s:["23_11"]},
+  {w:"reductive",m:"adj. 简化的；还原的",s:["23_11"]},
+  {w:"revelation",m:"n. 揭露；（出乎意料的）被揭示的真相",s:["23_11"]},
+  {w:"supposition",m:"n. 假设；推测；假定",s:["23_11","23_05"]},
+  {w:"scrutiny",m:"n. 详细的检查（或审查）；仔细的观察",s:["23_12"]},
+  {w:"extrapolate",m:"v. 推断；外推",s:["23_12"]},
+  {w:"hesitant",m:"adj. 迟疑的，犹豫不定的",s:["23_12"]},
+  {w:"vacate",m:"v. 腾出（空间），辞去（职位）",s:["23_12"]},
+  {w:"evince",m:"v. 表明，表示，引起",s:["23_03"]},
+  {w:"erratic",m:"adj. 反复无常的，不稳定的",s:["23_03"]},
+  {w:"deference",m:"n. 尊敬，尊重",s:["23_03"]},
+  {w:"eternity",m:"n. 来世，来生；不朽；永恒",s:["23_03"]},
+  {w:"unravel",m:"v. 拆开；解开；弄清楚",s:["23_03"]},
+  {w:"immensity",m:"n. 无限；巨大；无垠",s:["23_03"]},
+  {w:"immeasurable",m:"adj. 不可计量的；无限的",s:["23_03"]},
+  {w:"ingenious",m:"adj. 聪明的；善于创造发明的；有独创性的",s:["23_05","24_03"]},
+  {w:"imposing",m:"adj. 壮观的，壮丽的",s:["23_05","23_03"]},
+  {w:"appraise",m:"v. 评价，鉴定",s:["23_05"]},
+  {w:"deteriorate",m:"vi. 恶化；变质；衰退",s:["23_05"]},
+  {w:"assuage",m:"v. 缓和，减轻",s:["23_05","24_03"]},
+  {w:"illusory",m:"adj. 错觉的，幻影的，虚假的",s:["23_05"]},
+  {w:"proxy",m:"n. 代理权，代表权，代理人",s:["23_05"]},
+  {w:"prevalence",m:"n. 盛行；广泛分布；普遍",s:["23_05"]},
+  {w:"alleviate",m:"vt. 减轻；缓解",s:["23_05"]},
+  {w:"deception",m:"n. 欺骗，诡计",s:["23_06"]},
+  {w:"copious",m:"adj. 丰富的，多产的",s:["23_06","23_11"]},
+  {w:"precede",m:"v. 发生在……之前，先于；领先",s:["23_06","23_03"]},
+  {w:"hesitation",m:"n. 犹豫不决",s:["23_06"]},
+  {w:"manifestation",m:"n. 表现，表示；示威运动",s:["23_06"]},
+  {w:"irresolvable",m:"adj. 不能分解的；不能解决的",s:["23_06"]},
+  {w:"pretext",m:"n. 借口，托词",s:["23_06"]},
+  {w:"inducement",m:"n. 诱因；刺激物；犯罪动因",s:["23_06"]},
+  {w:"momentous",m:"adj. 重要的；重大的",s:["23_06","24_03"]},
+  {w:"credible",m:"adj. 可信任的，可靠的；出色的",s:["23_06"]},
+  {w:"assertive",m:"adj. 肯定的；决断的；坚定而自信的",s:["23_06"]},
+  {w:"catalyze",m:"v. 催化；刺激，促进",s:["23_08"]},
+  {w:"coalesce",m:"v. 联合，合并，结合",s:["23_08"]},
+  {w:"austere",m:"adj. 简朴的；无装饰的；严格的",s:["23_08"]},
+  {w:"pessimism",m:"n. 悲观，悲观主义",s:["23_08"]},
+  {w:"apprise",m:"v. 通知，报告",s:["23_08","24_12"]},
+  {w:"unsympathetic",m:"adj. 不表同情的；无情的；不共鸣的",s:["23_08"]},
+  {w:"stipulate",m:"v. 规定，明确要求",s:["23_08"]},
+  {w:"discredit",m:"v. 使不相信；败坏……的名声",s:["24_05"]},
+  {w:"apprehend",m:"vt. 理解，领会；逮捕；对……忧虑",s:["24_05"]},
+  {w:"allude",m:"v. 间接提到，暗指，暗示",s:["24_05"]},
+  {w:"subvert",m:"vt. 推翻；颠覆；毁灭",s:["24_05","24_10"]},
+  {w:"entrust",m:"v. 委托，托管；交付",s:["24_05"]},
+  {w:"debatable",m:"adj. 可争论的，成问题的",s:["24_05"]},
+  {w:"idiosyncratic",m:"adj. 特质的；与众不同的",s:["24_12","24_05"]},
+  {w:"incongruity",m:"n. 不协调，不一致，不适宜",s:["24_10"]},
+  {w:"conceivable",m:"adj. 可能的；想得到的，可想象的",s:["24_10"]},
+  {w:"immutable",m:"adj. 永远不变的，永恒的",s:["24_10"]},
+  {w:"sustainable",m:"adj. 可持续的；合理利用的",s:["24_10"]},
+  {w:"harbinger",m:"n. 先驱，先兆；vt. 预告",s:["24_10"]},
+  {w:"exemplar",m:"n. 模范；典型",s:["24_10"]},
+  {w:"subside",m:"vi. 平息，减弱；（建筑）下陷",s:["24_10"]},
+  {w:"rejuvenate",m:"v. 使……年轻；使……恢复精神",s:["24_10"]},
+  {w:"converge",m:"v. （向某一点）相交，会合；汇集",s:["24_10"]},
+  {w:"assert",m:"v. 断言；肯定地说；坚持；维护",s:["24_10"]},
+  {w:"exorbitant",m:"adj. 要价过高的，过分的",s:["24_10"]},
+  {w:"trivial",m:"adj. 微不足道的；不重要的；琐碎的",s:["24_10"]},
+  {w:"profound",m:"adj. 深刻的，深远的；深奥的",s:["24_10","23_06"]},
+  {w:"discretion",m:"n. 自由裁量权；谨慎；判断力",s:["24_10"]},
+  {w:"ambiguity",m:"n. 模棱两可；歧义；含糊，不明确",s:["24_10"]},
+  {w:"categorize",m:"v. 分类",s:["24_10"]},
+  {w:"magnitude",m:"n. 巨大；震级；重要性；量值",s:["24_10"]},
+  {w:"sanguine",m:"adj. 乐观的；（脸色等）有血色的",s:["24_10"]},
+  {w:"recalcitrant",m:"adj. 顽抗的，不顺从的",s:["24_10"]},
+  {w:"veritable",m:"adj. 真实的；确实的；真正的",s:["24_10"]},
+  {w:"notional",m:"adj. 想像的；概念上的；名义上的",s:["24_10"]},
+  {w:"desultory",m:"adj. 散漫的，无目的的，断断续续的",s:["24_10"]},
+  {w:"unalterable",m:"adj. 不能改变的；不变的",s:["24_11"]},
+  {w:"grudgingly",m:"adv. 吝惜地；勉强地，不情愿地",s:["24_11"]},
+  {w:"sporadically",m:"adv. 偶尔；零星地",s:["24_11"]},
+  {w:"unfailingly",m:"adv. 无穷尽地；可靠地；不倦地",s:["24_11"]},
+  {w:"foresight",m:"n. 先见，预见；远见，深谋远虑",s:["24_12","24_10"]},
+  {w:"impartiality",m:"n. 公正，公平；不偏不倚",s:["24_12","24_10"]},
+  {w:"acclaim",m:"n. 欢呼，赞扬，称赞；vt. 欢呼称赞",s:["24_12"]},
+  {w:"presumptuous",m:"adj. 专横的，自以为是的，冒昧的",s:["24_12"]},
+  {w:"customary",m:"adj. 合乎习俗的；惯常的；惯例的",s:["24_12"]},
+  {w:"cite",m:"vt. 引用，引证；传唤；表彰；提到",s:["24_12","24_08"]},
+  {w:"subordinate",m:"n. 部下；下属；adj. 次要的；从属的",s:["24_12"]},
+  {w:"opportune",m:"adj. 适当的，恰好的，合时宜的",s:["24_12"]},
+  {w:"indicative",m:"adj. 指示的，表明的；暗示的",s:["24_12"]},
+  {w:"capitalize",m:"vt. 以大写字母写；使资本化；vi. 利用",s:["24_12"]},
+  {w:"elicit",m:"v. 引出；诱出；探出",s:["24_12"]},
+  {w:"mutable",m:"adj. 可变的；易变的；反复无常的",s:["24_12"]},
+  {w:"habitable",m:"adj. 可居住的；适合居住的",s:["24_12"]},
+  {w:"homogeneous",m:"adj. 同类的，同质的，有相同特征的",s:["24_12"]},
+  {w:"seclude",m:"v. 与世隔绝，使隔绝",s:["24_12"]},
+  {w:"renovate",m:"v. 修复，修整；更新",s:["24_12"]},
+  {w:"retrieve",m:"v. 取回，重新得到，挽回；检索",s:["24_12"]},
+  {w:"hallmark",m:"n. 特点；品质证明",s:["24_12"]},
+  {w:"perfunctory",m:"adj. 草率的，敷衍搪塞的",s:["24_12"]},
+  {w:"utopian",m:"adj. 乌托邦式的；梦想的；空想的",s:["24_12"]},
+  {w:"punitive",m:"adj. 给予惩罚的；刑罚的",s:["24_12"]},
+  {w:"viable",m:"adj. 可行的；可实施的",s:["24_12"]},
+  {w:"duplicate",m:"n. 复制品；adj. 完全一样的；v. 复制",s:["24_12"]},
+  {w:"placate",m:"vt. 安抚，抚慰",s:["24_12"]},
+  {w:"allocate",m:"v. 分配，配给",s:["24_12"]},
+  {w:"bestow",m:"v. 给予；赠予",s:["24_12"]},
+  {w:"wrought",m:"adj. 锻造的；加工的；精细的",s:["24_12"]},
+  {w:"yield",m:"vt. 产生（收益、效益等）；v. 屈服；n. 产量",s:["24_12","24_10","23_12"]},
+  {w:"calibration",m:"n. 校准刻度；校正；口径测定",s:["24_03"]},
+  {w:"fluctuation",m:"n. 波动；起伏",s:["24_03"]},
+  {w:"incentive",m:"n. 刺激，激励；鼓励",s:["24_03"]},
+  {w:"candor",m:"n. 坦白，直率，诚挚",s:["24_03"]},
+  {w:"reverence",m:"n. 崇敬，尊严，敬礼；v. 敬畏",s:["24_03"]},
+  {w:"prudence",m:"n. 审慎；深谋远虑；节俭",s:["24_03"]},
+  {w:"benevolent",m:"adj. 慈爱的，仁慈的；乐善好施的",s:["24_03"]},
+  {w:"genuine",m:"adj. 真正的；真的；真实的",s:["24_03"]},
+  {w:"exhaustive",m:"adj. 详尽的；彻底的",s:["24_03"]},
+  {w:"superficial",m:"adj. 肤浅的；表面的",s:["24_03"]},
+  {w:"questionable",m:"adj. 可疑的，不可靠的",s:["24_03"]},
+  {w:"dogmatic",m:"adj. 教条的，武断的",s:["24_03"]},
+  {w:"banal",m:"adj. 陈腐的；平庸的；老一套的",s:["24_03"]},
+  {w:"disingenuous",m:"adj. 不老实的；不诚实的；虚伪的",s:["24_03"]},
+  {w:"detractor",m:"n. 诽谤者；恶意批评者",s:["24_03"]},
+  {w:"vigilance",m:"n. 警戒；警惕",s:["24_03"]},
+  {w:"deliberation",m:"n. 深思熟虑；审议；从容",s:["24_03"]},
+  {w:"cynical",m:"adj. 愤世嫉俗的；恶意的；悲观的",s:["24_03"]},
+  {w:"counterproductive",m:"adj. 反效果的，阻碍预期目标的",s:["24_03"]},
+  {w:"implicit",m:"adj. 隐含的；完全的，绝对的",s:["24_03"]},
+  {w:"indisputable",m:"adj. 没有争论余地的，非常清楚的",s:["24_03"]},
+  {w:"disparity",m:"n. 不同，不一致，不等",s:["24_03"]},
+  {w:"overreact",m:"v. 反应过度",s:["bluebook_H"]},
+  {w:"retaliate",m:"v. 报复，反击",s:["bluebook_H"]},
+  {w:"deviate",m:"v. 偏离；背离",s:["bluebook_H"]},
+  {w:"symbiotic",m:"adj. 共生的；相互依存的",s:["bluebook_H"]},
+  {w:"renunciation",m:"n. 放弃；脱离关系；弃权",s:["bluebook_H"]},
+  {w:"mastery",m:"n. 精通，掌握；优势",s:["bluebook_H"]},
+  {w:"distaste",m:"n. 厌恶，讨厌",s:["bluebook_H"]},
+  {w:"predatory",m:"adj. 掠夺的；捕食生物的",s:["bluebook_H"]},
+  {w:"succumb",m:"v. 屈从，屈服；因……死亡",s:["bluebook_H"]},
+  {w:"diverge",m:"v. 分歧，分开",s:["bluebook_H"]},
+  {w:"intersect",m:"v. 横截，贯穿；相交；交叉",s:["bluebook_H"]},
+  {w:"tenuous",m:"adj. 纤细的；稀薄的；脆弱的",s:["bluebook_H"]},
+  {w:"unobtrusive",m:"adj. 不唐突的，谦虚的，不引人注目的",s:["bluebook_H"]},
+  {w:"peripheral",m:"adj. 外围的；次要的，附带的",s:["bluebook_H"]},
+  {w:"proponent",m:"n. 支持者；提议者",s:["bluebook_H"]},
+  {w:"beneficiary",m:"n. 受益人，受惠者",s:["bluebook_H"]},
+  {w:"distraction",m:"n. 分心；使人分心的事物；消遣",s:["bluebook_H"]},
+  {w:"inventive",m:"adj. 善于创造的；富有创意的",s:["bluebook_H"]},
+  {w:"inexplicable",m:"adj. 无法解释的，莫名其妙的",s:["bluebook_H"]},
+  {w:"invalidate",m:"v. 使无效；使无价值",s:["bluebook_H"]},
+  {w:"replicable",m:"adj. 可复制的；能复现的",s:["bluebook_H"]},
+  {w:"latent",m:"adj. 潜在的，隐伏的，不易察觉的",s:["bluebook_H"]},
+  {w:"recant",m:"v. 宣布放弃，公开认错",s:["bluebook_H"]},
+  {w:"deceptive",m:"adj. 欺骗性的，骗人的",s:["bluebook_H"]},
+  {w:"paucity",m:"n. 小量，缺乏",s:["bluebook_H"]},
+  {w:"profusion",m:"n. 丰富",s:["bluebook_H"]},
+  {w:"verisimilitude",m:"n. 逼真，真实性",s:["bluebook_H"]},
+  {w:"consequential",m:"adj. 重要的；随之发生的",s:["bluebook_H"]},
+  {w:"uneventful",m:"adj. 太平无事的；平静无事的",s:["bluebook_H"]},
+  {w:"corollary",m:"n. 推论；必然的结果",s:["bluebook_H"]},
+  {w:"legitimacy",m:"n. 合法性；可信度；正当",s:["bluebook_H"]},
+  {w:"tentative",m:"adj. 试探性的；暂定的；不确定的",s:["bluebook_H"]},
+  {w:"prominent",m:"adj. 突起的，显眼的",s:["bluebook_H"]},
+  {w:"exacerbate",m:"v. 使加剧；使恶化；激怒",s:["bluebook_H"]},
+  {w:"redress",m:"n./v. 纠正，救济，赔偿",s:["bluebook_H"]},
+  {w:"delegate",m:"n. 代表；委托",s:["bluebook_E"]},
+  {w:"renounce",m:"vt. 宣布放弃，与...断绝关系",s:["bluebook_E"]},
+  {w:"disconcerting",m:"adj. 令人不安的，使人困惑的",s:["bluebook_E"]},
+  {w:"imperceptible",m:"adj. 极细微的，觉察不到的",s:["bluebook_E"]},
+  {w:"exemplify",m:"v. 举例说明；是……的典范",s:["bluebook_E"]},
+  {w:"culminate",m:"v. （使）到达高潮，（使）结束",s:["bluebook_E"]},
+  {w:"evocative",m:"adj. 唤起的；引起联想的",s:["bluebook_E"]},
+  {w:"surpass",m:"v. 胜过；超出，超过",s:["bluebook_E"]},
+  {w:"elusive",m:"adj. 难懂的；难捉摸的；难找的",s:["bluebook_E"]},
+  {w:"thwart",m:"v. 阻挠，阻碍",s:["bluebook_E"]},
+  {w:"formulaic",m:"adj. 公式化的；俗套的；刻板的",s:["bluebook_E"]},
+  {w:"allege",m:"v. 断言；声称",s:["bluebook_E"]},
+  {w:"improvise",m:"v. 即兴创作，临时凑成",s:["bluebook_E"]},
+  {w:"temperament",m:"n. 气质，性格",s:["bluebook_E"]},
+  {w:"permissive",m:"adj. 放任的，纵容的",s:["bluebook_E"]},
+  {w:"virtuous",m:"adj. 善良的，有德行的",s:["bluebook_E"]},
+  {w:"blemish",m:"v. 损害，玷污；n. 瑕疵，缺点",s:["bluebook_E"]},
+  {w:"despise",m:"vt. 轻视，蔑视，看不起",s:["bluebook_E"]},
+  {w:"indulge",m:"v. 沉迷于；放纵；纵容，迁就",s:["bluebook_E"]},
+  {w:"speculate",m:"v. 推测，猜测；投机",s:["bluebook_E"]},
+  {w:"consolidate",m:"v. 巩固，加强；把……合为一体",s:["bluebook_E"]},
+  {w:"mimic",m:"v. 模仿；n. 模仿者；adj. 模拟的",s:["bluebook_E"]},
+];
+
+// Deduplicate
+const seen = new Set();
+const VOCAB = [];
+VOCAB_RAW.forEach(v => { if(!seen.has(v.w)){seen.add(v.w);VOCAB.push(v);} });
+
+const SOURCES = [
+  {id:"bluebook_E",label:"Bluebook E"},{id:"bluebook_H",label:"Bluebook H"},
+  {id:"23_03",label:"23年3月"},{id:"23_05",label:"23年5月"},
+  {id:"23_06",label:"23年6月"},{id:"23_08",label:"23年8月"},
+  {id:"23_10",label:"23年10月"},{id:"23_11",label:"23年11月"},
+  {id:"23_12",label:"23年12月"},{id:"24_03",label:"24年3月"},
+  {id:"24_05",label:"24年5月"},{id:"24_06",label:"24年6月"},
+  {id:"24_08",label:"24年8月"},{id:"24_10",label:"24年10月"},
+  {id:"24_11",label:"24年11月"},{id:"24_12",label:"24年12月"}
+];
+
+// =============================================
+// STATE
+// =============================================
+let progress = {};
+try { const p = localStorage.getItem('sat_vocab_progress'); if(p) progress = JSON.parse(p); } catch(e){}
+let streak = parseInt(localStorage.getItem('sat_vocab_streak')||'0');
+let browseSrc = new Set();
+let browseStatus = 'all';
+let flashSrc = new Set();
+let flashQueue = [], flashIdx = 0, flashFlipped = false;
+let quizSrc = new Set();
+let quizAnswered = false;
+
+function save() {
+  try {
+    localStorage.setItem('sat_vocab_progress', JSON.stringify(progress));
+    localStorage.setItem('sat_vocab_streak', String(streak));
+  } catch(e){}
+}
+function getStatus(w) { return progress[w] || 'new'; }
+
+// =============================================
+// TABS
+// =============================================
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    t.classList.toggle('active', ['browse','flash','quiz','progress'][i] === tab);
+  });
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  if(tab === 'progress') renderProgress();
+  updateStats();
+}
+
+// =============================================
+// SOURCE FILTER BUILDER
+// =============================================
+function buildFilters(containerId, srcSet, onChange) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  const allChip = document.createElement('div');
+  allChip.className = 'chip' + (srcSet.size === 0 ? ' on' : '');
+  allChip.textContent = '全部';
+  allChip.onclick = () => { srcSet.clear(); buildFilters(containerId, srcSet, onChange); onChange(); };
+  c.appendChild(allChip);
+  SOURCES.forEach(src => {
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (srcSet.has(src.id) ? ' on' : '');
+    chip.textContent = src.label;
+    chip.onclick = () => {
+      if(srcSet.has(src.id)) srcSet.delete(src.id); else srcSet.add(src.id);
+      buildFilters(containerId, srcSet, onChange);
+      onChange();
+    };
+    c.appendChild(chip);
+  });
+}
+
+function filtered(srcSet) {
+  let words = VOCAB;
+  if(srcSet.size > 0) words = words.filter(v => v.s.some(s => srcSet.has(s)));
+  if(browseStatus === 'multi') words = words.filter(v => v.s.length >= 2);
+  else if(browseStatus !== 'all') words = words.filter(v => getStatus(v.w) === browseStatus);
+  return words;
+}
+
+// =============================================
+// BROWSE
+// =============================================
+function setStatus(el, st) {
+  document.querySelectorAll('[data-st]').forEach(e => e.classList.remove('on'));
+  el.classList.add('on');
+  browseStatus = st;
+  renderWordList();
+}
+
+function renderWordList() {
+  const words = filtered(browseSrc);
+  const list = document.getElementById('word-list');
+  list.innerHTML = '';
+  if(!words.length) { list.innerHTML = '<div class="empty-state">暂无符合条件的词汇</div>'; return; }
+  words.forEach(v => {
+    const row = document.createElement('div');
+    row.className = 'word-row';
+    const freq = v.s.length;
+    const fCls = freq >= 3 ? 'freq-3' : freq >= 2 ? 'freq-2' : 'freq-1';
+    const fTxt = freq >= 3 ? `⭐ ${freq}次` : freq >= 2 ? `${freq}次` : '1次';
+    const st = getStatus(v.w);
+    const dCls = st==='known' ? 'dot-known' : st==='learning' ? 'dot-learning' : 'dot-new';
+    row.innerHTML = `<div class="status-dot ${dCls}"></div><div class="word-en">${v.w}</div><div class="word-zh">${v.m.split(';')[0]}</div><span class="freq-badge ${fCls}">${fTxt}</span>`;
+    list.appendChild(row);
+  });
+}
+
+// =============================================
+// FLASHCARD
+// =============================================
+function startFlash() {
+  let pool = VOCAB.filter(v => flashSrc.size === 0 || v.s.some(s => flashSrc.has(s)));
+  flashQueue = pool.filter(v => getStatus(v.w) !== 'known').sort(() => Math.random()-0.5);
+  if(!flashQueue.length) flashQueue = pool.sort(() => Math.random()-0.5);
+  flashIdx = 0; flashFlipped = false;
+  showCard();
+}
+
+function showCard() {
+  const prog = document.getElementById('flash-progress');
+  if(!flashQueue.length) { prog.textContent = '请选择词汇来源开始练习'; return; }
+  if(flashIdx >= flashQueue.length) {
+    document.getElementById('card-word').textContent = '🎉 本轮完成！';
+    document.getElementById('card-hint').textContent = '所有词汇已练习一遍';
+    document.getElementById('card-hint').style.display = 'block';
+    document.getElementById('card-meaning').style.display = 'none';
+    document.getElementById('card-btns').style.display = 'none';
+    document.getElementById('card-freq-badge').textContent = '';
+    document.getElementById('card-meta').textContent = '';
+    prog.textContent = '本轮结束';
+    return;
+  }
+  const v = flashQueue[flashIdx];
+  flashFlipped = false;
+  document.getElementById('card-word').textContent = v.w;
+  document.getElementById('card-hint').textContent = '点击翻面查看释义';
+  document.getElementById('card-hint').style.display = 'block';
+  document.getElementById('card-meaning').style.display = 'none';
+  document.getElementById('card-btns').style.display = 'none';
+  const freq = v.s.length;
+  const fb = document.getElementById('card-freq-badge');
+  if(freq >= 2) {
+    fb.textContent = freq >= 3 ? `⭐ ${freq}次出现` : `${freq}次出现`;
+    fb.style.cssText = freq >= 3 ? 'background:#FAEEDA;color:#854F0B' : 'background:var(--accent-light);color:var(--accent-dark)';
+  } else { fb.textContent = ''; fb.style.cssText = ''; }
+  const srcLabels = v.s.slice(0,2).map(sid => { const s = SOURCES.find(x=>x.id===sid); return s?s.label:sid; });
+  document.getElementById('card-meta').textContent = srcLabels.join(' · ');
+  prog.textContent = `${flashIdx+1} / ${flashQueue.length}`;
+}
+
+function flipCard() {
+  if(flashIdx >= flashQueue.length || flashFlipped) return;
+  flashFlipped = true;
+  const v = flashQueue[flashIdx];
+  document.getElementById('card-hint').style.display = 'none';
+  document.getElementById('card-meaning').textContent = v.m;
+  document.getElementById('card-meaning').style.display = 'block';
+  document.getElementById('card-btns').style.display = 'flex';
+}
+
+function rateCard(score) {
+  if(flashIdx >= flashQueue.length) return;
+  const v = flashQueue[flashIdx];
+  if(score === 0) { progress[v.w] = 'new'; flashQueue.push(v); }
+  else if(score === 1) { progress[v.w] = 'learning'; }
+  else { progress[v.w] = 'known'; streak++; }
+  save(); flashIdx++; flashFlipped = false;
+  showCard(); updateStats();
+}
+
+// =============================================
+// AI QUIZ
+// =============================================
+async function generateQuiz() {
+  const pool = VOCAB.filter(v => quizSrc.size === 0 || v.s.some(s => quizSrc.has(s)));
+  if(pool.length < 4) { alert('至少需要4个词汇才能出题，请先选择来源或扩大范围'); return; }
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  const distractors = pool.filter(w => w.w !== target.w).sort(() => Math.random()-0.5).slice(0,3);
+  const allOpts = [target, ...distractors].sort(() => Math.random()-0.5);
+  quizAnswered = false;
+  const btn = document.getElementById('gen-btn');
+  btn.disabled = true; btn.textContent = '生成中...';
+  const area = document.getElementById('quiz-area');
+  area.querySelectorAll('.quiz-question, .quiz-options, .quiz-feedback').forEach(el => el.remove());
+  const loadEl = document.createElement('div');
+  loadEl.className = 'loading-text'; loadEl.textContent = 'AI正在生成SAT风格题目...';
+  area.appendChild(loadEl);
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 200,
+        messages: [{role:'user', content:
+          `Generate one SAT-style vocabulary question for the word "${target.w}" (meaning: ${target.m}).
+Choose one format randomly: fill-in-the-blank with a blank, or "most nearly means" synonym replacement.
+Academic tone, SAT-appropriate context, 1-2 sentences. The question should make "${target.w}" the clear answer.
+Respond with ONLY the question text.`
+        }]
+      })
+    });
+    const data = await res.json();
+    const qText = data.content[0].text.trim();
+    loadEl.remove();
+    const qEl = document.createElement('div'); qEl.className = 'quiz-question'; qEl.textContent = qText;
+    const optsEl = document.createElement('div'); optsEl.className = 'quiz-options';
+    allOpts.forEach(opt => {
+      const b = document.createElement('button'); b.className = 'quiz-opt';
+      b.innerHTML = `<strong>${opt.w}</strong> — ${opt.m.split(';')[0]}`;
+      b.onclick = () => { if(!quizAnswered){ quizAnswered=true; answerQuiz(opt.w===target.w, opt.w, target, optsEl, area); } };
+      optsEl.appendChild(b);
+    });
+    area.appendChild(qEl); area.appendChild(optsEl);
+  } catch(e) {
+    loadEl.textContent = '生成失败，请检查网络后重试';
+  }
+  btn.disabled = false; btn.textContent = '生成下一题 →';
+}
+
+function answerQuiz(correct, chosen, target, optsEl, area) {
+  optsEl.querySelectorAll('.quiz-opt').forEach(b => {
+    const word = b.querySelector('strong').textContent;
+    if(word === target.w) b.classList.add('correct');
+    else if(word === chosen && !correct) b.classList.add('wrong');
+    b.onclick = null;
+  });
+  const fb = document.createElement('div');
+  fb.className = 'quiz-feedback ' + (correct ? 'fb-correct' : 'fb-wrong');
+  fb.textContent = correct
+    ? `✓ 正确！"${target.w}" 释义：${target.m.split(';')[0]}`
+    : `✗ 正确答案是 "${target.w}"。释义：${target.m.split(';')[0]}`;
+  area.appendChild(fb);
+  if(correct) { progress[target.w] = 'known'; streak++; save(); updateStats(); }
+}
+
+// =============================================
+// PROGRESS
+// =============================================
+function renderProgress() {
+  const sec = document.getElementById('progress-section');
+  const known = VOCAB.filter(v => getStatus(v.w)==='known').length;
+  const learning = VOCAB.filter(v => getStatus(v.w)==='learning').length;
+  const total = VOCAB.length;
+  sec.innerHTML = '';
+  const summary = document.createElement('div');
+  summary.className = 'prog-summary';
+  summary.innerHTML = `
+    <div class="stat"><div class="stat-n" style="color:#639922">${known}</div><div class="stat-l">已掌握</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--accent)">${learning}</div><div class="stat-l">复习中</div></div>
+    <div class="stat"><div class="stat-n">${total-known-learning}</div><div class="stat-l">未学</div></div>
+  `;
+  sec.appendChild(summary);
+  const overallLabel = document.createElement('div'); overallLabel.className = 'section-label'; overallLabel.textContent = '总体进度';
+  sec.appendChild(overallLabel);
+  [{label:'已掌握',val:known,color:'#639922'},{label:'复习中',val:learning,color:'var(--accent)'},{label:'总进度',val:known+learning,color:'var(--accent-border)'}].forEach(b => {
+    const pct = total ? Math.round(b.val/total*100) : 0;
+    const row = document.createElement('div'); row.className = 'prog-row';
+    row.innerHTML = `<div class="prog-label">${b.label}</div><div class="prog-bar-wrap"><div class="prog-bar" style="width:${pct}%;background:${b.color}"></div></div><div class="prog-n">${pct}%</div>`;
+    sec.appendChild(row);
+  });
+  const srcLabel = document.createElement('div'); srcLabel.className = 'section-label'; srcLabel.textContent = '按来源统计';
+  sec.appendChild(srcLabel);
+  SOURCES.forEach(src => {
+    const srcWords = VOCAB.filter(v => v.s.includes(src.id));
+    if(!srcWords.length) return;
+    const k = srcWords.filter(v => getStatus(v.w)==='known').length;
+    const pct = Math.round(k/srcWords.length*100);
+    const row = document.createElement('div'); row.className = 'prog-row';
+    row.innerHTML = `<div class="prog-label" style="font-size:12px">${src.label}</div><div class="prog-bar-wrap"><div class="prog-bar" style="width:${pct}%;background:var(--accent-border)"></div></div><div class="prog-n" style="font-size:12px">${k}/${srcWords.length}</div>`;
+    sec.appendChild(row);
+  });
+  const resetBtn = document.createElement('button'); resetBtn.className = 'ghost-btn'; resetBtn.style.marginTop='1rem'; resetBtn.textContent = '重置所有进度';
+  resetBtn.onclick = () => { if(confirm('确定重置所有学习进度？这不可撤销。')){progress={};streak=0;save();renderProgress();updateStats();} };
+  sec.appendChild(resetBtn);
+}
+
+// =============================================
+// STATS
+// =============================================
+function updateStats() {
+  const known = VOCAB.filter(v => getStatus(v.w)==='known').length;
+  document.getElementById('s-total').textContent = VOCAB.length;
+  document.getElementById('s-known').textContent = known;
+  document.getElementById('s-streak').textContent = streak;
+}
+
+// =============================================
+// INIT
+// =============================================
+buildFilters('browse-src-filters', browseSrc, renderWordList);
+buildFilters('flash-src-filters', flashSrc, startFlash);
+buildFilters('quiz-src-filters', quizSrc, () => {});
+renderWordList();
+updateStats();
+startFlash();
+</script>
+</body>
+</html>
