@@ -220,6 +220,68 @@
   .btn-yes { border-color: var(--accent-border) !important; color: var(--accent-dark) !important; }
   .flip-tip { font-size: 12px; color: var(--text-tertiary); }
 
+  /* ── Flashcard v2 ── */
+  .fc-kbd-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .fc-kbd-group { display:flex; align-items:center; gap:5px; }
+  .fc-key { display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; padding:0 5px; border:1.5px solid var(--border-strong); border-radius:5px; font-size:11px; font-weight:700; color:var(--text); background:var(--bg-secondary); line-height:1; }
+  .fc-key.green { border-color:#4CAF50; color:#2E7D32; background:#E8F5E9; }
+  .fc-key.red { border-color:#EF5350; color:#C62828; background:#FFEBEE; }
+  .fc-key.amber { border-color:var(--amber); color:var(--amber-dark); background:var(--amber-light); }
+  .fc-key.blue { border-color:#1565C0; color:#1565C0; background:#E3F2FD; }
+  .fc-kbd-label { font-size:11px; color:var(--text-secondary); }
+  .fc-controls-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  .fc-select { padding:7px 10px; border-radius:var(--radius); border:0.5px solid var(--border-strong); background:var(--bg); color:var(--text); font-size:13px; cursor:pointer; }
+  .fc-icon-btn { width:32px; height:32px; border-radius:var(--radius); border:0.5px solid var(--border-strong); background:var(--bg); color:var(--text-secondary); cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; }
+  .fc-icon-btn:hover { background:var(--bg-secondary); }
+  .fc-settings-row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:10px 0; border-top:0.5px solid var(--border); border-bottom:0.5px solid var(--border); margin:10px 0; }
+  .fc-toggle-group { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--text-secondary); cursor:pointer; user-select:none; }
+  .fc-toggle { position:relative; width:36px; height:20px; flex-shrink:0; }
+  .fc-toggle input { opacity:0; width:0; height:0; position:absolute; }
+  .fc-toggle-slider { position:absolute; inset:0; background:#ccc; border-radius:20px; transition:.25s; cursor:pointer; }
+  .fc-toggle-slider:before { content:''; position:absolute; width:14px; height:14px; left:3px; bottom:3px; background:#fff; border-radius:50%; transition:.25s; }
+  .fc-toggle input:checked + .fc-toggle-slider { background:var(--accent); }
+  .fc-toggle input:checked + .fc-toggle-slider:before { transform:translateX(16px); }
+  .fc-reset-btns { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+  .fc-reset-btn { padding:5px 12px; border-radius:var(--radius); border:0.5px solid var(--border-strong); background:var(--bg); color:var(--text-secondary); font-size:12px; cursor:pointer; white-space:nowrap; font-weight:500; }
+  .fc-reset-btn:hover { background:var(--bg-secondary); }
+  .fc-reset-btn.danger { border-color:#F0997B; color:#993C1D; }
+  .day-nav { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-secondary); margin-bottom:10px; font-weight:500; }
+  .day-nav input[type=number] { width:44px; padding:4px 6px; border:0.5px solid var(--border-strong); border-radius:5px; background:var(--bg); color:var(--text); font-size:13px; text-align:center; -moz-appearance:textfield; }
+  .day-nav input[type=number]::-webkit-inner-spin-button { opacity:1; }
+  .day-nav-btn { padding:3px 8px; border:0.5px solid var(--border-strong); border-radius:5px; background:var(--bg); color:var(--text); cursor:pointer; font-size:15px; }
+  .day-nav-btn:hover { background:var(--bg-secondary); }
+  .fc-card { border:0.5px solid var(--border-strong); border-radius:var(--radius-lg); overflow:hidden; background:var(--bg); }
+  .fc-card-header { display:flex; align-items:center; gap:10px; padding:20px 20px 14px; border-bottom:0.5px solid var(--border); }
+  .fc-card-word { font-size:32px; font-weight:700; color:var(--text); flex:1; cursor:pointer; }
+  .fc-card-word:hover { color:var(--accent); }
+  .fc-speak-btn { display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:6px; border:0.5px solid var(--border-strong); background:var(--bg-secondary); cursor:pointer; font-size:14px; flex-shrink:0; }
+  .fc-speak-btn:hover { background:var(--bg-tertiary); }
+  .fc-def-toggle { display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:6px; border:0.5px solid var(--border-strong); background:var(--bg-secondary); cursor:pointer; font-size:12px; font-weight:700; color:var(--text-secondary); flex-shrink:0; }
+  .fc-def-toggle:hover { background:var(--bg-tertiary); }
+  .fc-card-srctag { font-size:11px; color:var(--text-tertiary); flex-shrink:0; text-align:right; }
+  .fc-action-btns { display:flex; gap:6px; padding:10px 14px; flex-wrap:wrap; border-bottom:0.5px solid var(--border); }
+  .fc-action-btn { display:flex; align-items:center; gap:5px; padding:7px 12px; border-radius:var(--radius); border:0.5px solid var(--border-strong); background:var(--bg); cursor:pointer; font-size:13px; font-weight:500; color:var(--text-secondary); white-space:nowrap; transition:background .12s; }
+  .fc-action-btn:hover { background:var(--bg-secondary); }
+  .fc-action-btn .fc-key { font-size:10px; min-width:18px; height:18px; pointer-events:none; }
+  .fc-action-btn.knew { border-color:#81C784; color:#2E7D32; }
+  .fc-action-btn.knew:hover { background:#E8F5E9; }
+  .fc-action-btn.forgot { border-color:#EF9A9A; color:#C62828; }
+  .fc-action-btn.forgot:hover { background:#FFEBEE; }
+  .fc-prog-wrap { padding:8px 16px 0; }
+  .fc-prog-bar-bg { height:3px; background:var(--bg-tertiary); border-radius:3px; }
+  .fc-prog-bar { height:3px; background:var(--accent); border-radius:3px; transition:width .3s; }
+  .fc-prog-text { text-align:center; font-size:11px; color:var(--text-tertiary); margin-top:4px; margin-bottom:8px; }
+  .fc-def-body { padding:16px 20px; display:none; }
+  .fc-def-body.visible { display:block; }
+  .fc-def-body.centered { text-align:center; }
+  .fc-pos-label { font-size:11px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px; }
+  .fc-def-items { list-style:none; padding:0; margin:0 0 10px; }
+  .fc-def-items li { padding:3px 0; font-size:15px; color:var(--text); line-height:1.65; display:flex; gap:8px; }
+  .fc-def-items li::before { content:'•'; color:var(--text-tertiary); flex-shrink:0; }
+  .fc-notes { width:100%; margin-top:12px; padding:10px 12px; border:0.5px solid var(--border); border-radius:var(--radius); background:var(--bg-secondary); color:var(--text); font-size:13px; resize:vertical; min-height:56px; outline:none; font-family:inherit; line-height:1.5; }
+  .fc-notes:focus { border-color:var(--accent); background:var(--bg); }
+  .fc-hint-msg { padding:48px 20px; text-align:center; color:var(--text-tertiary); font-size:14px; }
+
   /* Quiz */
   .quiz-area { display: flex; flex-direction: column; gap: 12px; }
   .quiz-intro { font-size: 14px; color: var(--text-secondary); }
@@ -280,6 +342,56 @@
   }
 
   .empty-state { padding: 1rem; color: var(--text-secondary); font-size: 13px; }
+
+  /* ─── Root Section ─── */
+  .root-intro { font-size: 13px; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.6; }
+  .root-accordion { display: flex; flex-direction: column; gap: 8px; }
+  .root-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .root-card-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 16px; cursor: pointer; user-select: none; transition: background 0.15s;
+  }
+  .root-card-header:hover { background: var(--bg-secondary); }
+  .root-prefix {
+    font-size: 16px; font-weight: 700; min-width: 108px;
+    font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.2px;
+  }
+  .root-hdr-info { flex: 1; }
+  .root-hdr-zh { font-size: 13px; font-weight: 500; color: var(--text); }
+  .root-hdr-en { font-size: 11px; color: var(--text-tertiary); margin-top: 1px; }
+  .root-chevron { font-size: 11px; color: var(--text-tertiary); transition: transform 0.2s; }
+  .root-card.open .root-chevron { transform: rotate(180deg); }
+  .root-card-body { display: none; padding: 4px 16px 14px; border-top: 0.5px solid var(--border); }
+  .root-card.open .root-card-body { display: block; }
+  .root-note { font-size: 12px; color: var(--text-secondary); padding: 8px 0 10px; font-style: italic; line-height: 1.6; }
+  .root-sec-label {
+    font-size: 11px; font-weight: 500; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.05em; margin: 4px 0 7px;
+  }
+  .root-words-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+  .root-word-chip {
+    padding: 3px 9px; border-radius: 6px; font-size: 12px;
+    border: 0.5px solid var(--border); background: var(--bg-secondary); color: var(--text-secondary);
+  }
+  .root-word-chip.in-vocab {
+    border-color: var(--accent-border); background: var(--accent-light);
+    color: var(--accent-dark); font-weight: 500; cursor: pointer;
+  }
+  .root-word-chip.in-vocab:hover { opacity: 0.75; }
+  .root-ex { margin-bottom: 9px; }
+  .root-ex-en { font-size: 13px; color: var(--text); line-height: 1.65; }
+  .root-ex-en b { color: var(--accent-dark); font-weight: 600; }
+  .root-ex-zh { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* Root tag badge in word list */
+  .root-tag {
+    font-size: 10px; padding: 2px 6px; border-radius: 4px;
+    border: 0.5px solid var(--border-strong); background: var(--bg-secondary);
+    color: var(--text-secondary); flex-shrink: 0; cursor: pointer;
+    font-family: Georgia, serif; font-style: italic;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .root-tag:hover { border-color: var(--accent); color: var(--accent-dark); background: var(--accent-light); }
 </style>
 </head>
 <body>
@@ -301,6 +413,7 @@
     <button class="tab" onclick="switchTab('flash')">闪卡</button>
     <button class="tab" onclick="switchTab('quiz')">AI出题</button>
     <button class="tab" onclick="switchTab('progress')">进度</button>
+    <button class="tab" onclick="switchTab('roots')">词根</button>
   </div>
 
   <!-- Browse -->
@@ -318,21 +431,85 @@
 
   <!-- Flash -->
   <div id="tab-flash" class="section">
+    <!-- Source filters -->
     <div class="filter-row" id="flash-src-filters"></div>
-    <div class="card-wrap">
-      <div class="flash-progress" id="flash-progress">选择来源后自动开始</div>
-      <div class="flashcard" id="flashcard" onclick="flipCard()">
-        <div class="card-meta" id="card-meta"></div>
-        <div class="card-freq-badge" id="card-freq-badge"></div>
-        <div class="card-word" id="card-word">选择词汇来源</div>
-        <div class="card-hint" id="card-hint">点击卡片翻面查看释义</div>
-        <div class="card-meaning" id="card-meaning" style="display:none"></div>
+
+    <!-- Keyboard legend + controls -->
+    <div class="fc-kbd-row" style="margin-top:10px;">
+      <div class="fc-kbd-group"><span class="fc-key">↑</span><span class="fc-key">↓</span><span class="fc-kbd-label">Navigation</span></div>
+      <div class="fc-kbd-group"><span class="fc-key">D</span><span class="fc-kbd-label">Definition</span></div>
+      <div class="fc-kbd-group"><span class="fc-key green">G</span><span class="fc-kbd-label">I knew this</span></div>
+      <div class="fc-kbd-group"><span class="fc-key red">R</span><span class="fc-kbd-label">I forgot this</span></div>
+      <div class="fc-kbd-group"><span class="fc-key">W</span><span class="fc-kbd-label">Reset</span></div>
+      <div class="fc-kbd-group"><span class="fc-key blue">S</span><span class="fc-kbd-label">Speak</span></div>
+    </div>
+    <div class="fc-controls-row">
+      <select class="fc-select" id="fc-sort" onchange="fcChangeSortAndRestart()">
+        <option value="default">Default Order</option>
+        <option value="shuffle_all">Shuffle Everything</option>
+        <option value="shuffle_group">Shuffle Within Days</option>
+        <option value="by_status">Sort by Status</option>
+        <option value="alpha">Sort Alphabetically</option>
+      </select>
+      <button class="fc-icon-btn" onclick="startFlash()" title="Restart">↺</button>
+    </div>
+
+    <!-- Settings row -->
+    <div class="fc-settings-row">
+      <label class="fc-toggle-group">
+        <label class="fc-toggle"><input type="checkbox" id="fc-close-on-nav" onchange="fcSaveSettings()"><span class="fc-toggle-slider"></span></label>
+        Close Definition on Navigation
+      </label>
+      <label class="fc-toggle-group">
+        <label class="fc-toggle"><input type="checkbox" id="fc-center-def" onchange="fcSaveSettings()"><span class="fc-toggle-slider"></span></label>
+        Center Definition
+      </label>
+      <div class="fc-reset-btns">
+        <button class="fc-reset-btn danger" onclick="fcResetAll()">Reset Everything</button>
+        <button class="fc-reset-btn" onclick="fcResetDay()">Reset Current Day</button>
       </div>
-      <div class="flip-tip">点击卡片翻面 · 自评后自动下一张</div>
-      <div class="card-btns" id="card-btns" style="display:none">
-        <button class="card-btn btn-no" onclick="rateCard(0)">✗ 不会</button>
-        <button class="card-btn btn-blur" onclick="rateCard(1)">～ 模糊</button>
-        <button class="card-btn btn-yes" onclick="rateCard(2)">✓ 掌握</button>
+    </div>
+
+    <!-- Day navigation -->
+    <div class="day-nav" id="fc-day-nav" style="display:none">
+      Day
+      <input type="number" id="fc-day-input" min="1" value="1" onchange="fcGoToDay(this.value)">
+      of <span id="fc-total-days">1</span>
+      <button class="day-nav-btn" onclick="fcPrevDay()">‹</button>
+      <button class="day-nav-btn" onclick="fcNextDay()">›</button>
+    </div>
+
+    <!-- Card -->
+    <div class="fc-card" id="fc-card-wrap">
+      <div class="fc-hint-msg" id="fc-hint-msg">选择词汇来源开始练习</div>
+      <div id="fc-card-inner" style="display:none">
+        <!-- Header: word + speak + D toggle -->
+        <div class="fc-card-header">
+          <div class="fc-card-word" id="fc-word" onclick="fcToggleDef()">word</div>
+          <button class="fc-speak-btn" onclick="fcSpeak()" title="Speak (S)">🔊</button>
+          <div class="fc-card-srctag" id="fc-card-meta"></div>
+          <button class="fc-def-toggle" onclick="fcToggleDef()" title="Toggle definition (D)">D</button>
+        </div>
+        <!-- Progress -->
+        <div class="fc-prog-wrap">
+          <div class="fc-prog-bar-bg"><div class="fc-prog-bar" id="fc-prog-bar" style="width:0%"></div></div>
+          <div class="fc-prog-text" id="fc-prog-text">0 / 0</div>
+        </div>
+        <!-- Action buttons -->
+        <div class="fc-action-btns">
+          <button class="fc-action-btn knew" onclick="rateCard(2)"><span class="fc-key green">G</span> I knew this</button>
+          <button class="fc-action-btn forgot" onclick="rateCard(0)"><span class="fc-key red">R</span> I forgot this</button>
+          <button class="fc-action-btn" onclick="rateCard(1)"><span class="fc-key amber">～</span> Fuzzy</button>
+          <button class="fc-action-btn" onclick="rateCard(-1)" title="Reset this card"><span class="fc-key">W</span> Reset</button>
+          <button class="fc-action-btn" onclick="navigateCard(-1)"><span class="fc-key">↑</span> Previous</button>
+          <button class="fc-action-btn" onclick="navigateCard(1)"><span class="fc-key">↓</span> Next</button>
+        </div>
+        <!-- Definition (hidden until toggled) -->
+        <div class="fc-def-body" id="fc-def-body">
+          <div class="fc-pos-label" id="fc-pos-label"></div>
+          <ul class="fc-def-items" id="fc-def-list"></ul>
+          <textarea class="fc-notes" id="fc-notes" placeholder="Write notes here..." oninput="fcSaveNote(this.value)"></textarea>
+        </div>
       </div>
     </div>
   </div>
@@ -349,6 +526,12 @@
   <!-- Progress -->
   <div id="tab-progress" class="section">
     <div id="progress-section"></div>
+  </div>
+
+  <!-- Roots -->
+  <div id="tab-roots" class="section">
+    <div class="root-intro">8 个高频前缀，覆盖大量 SAT 核心词汇。<span style="color:var(--accent-dark);font-weight:500">绿色</span>词条表示已收录进词库，点击可跳转查看。</div>
+    <div class="root-accordion" id="root-accordion"></div>
   </div>
 
 </div>
@@ -917,8 +1100,768 @@ const SOURCES = [
   {id:"25_03",label:"25年3月"},{id:"25_05",label:"25年5月"},
   {id:"25_06",label:"25年6月"},{id:"25_08",label:"25年8月"},
   {id:"25_09",label:"25年9月"},{id:"25_10",label:"25年10月"},
-  {id:"25_11",label:"25年11月"},{id:"25_12",label:"25年12月"}
+  {id:"25_11",label:"25年11月"},{id:"25_12",label:"25年12月"},
+  {id:"direct_hit",label:"Direct Hits"}
 ];
+
+// =============================================
+// ROOTS DATA
+// =============================================
+const ROOTS_DATA = [
+  {
+    prefix: "fore-",
+    meaning: "front; beforehand",
+    zh: "前；预先",
+    color: "#1D9E75",
+    note: "fore- 指空间或时间上「在前面」，常用于预见、预测类词汇。",
+    words: [
+      {w:"forearm",m:"前臂"},{w:"forehead",m:"前额"},{w:"forefront",m:"最前沿；领先地位"},
+      {w:"foremost",m:"最重要的"},{w:"forerunner",m:"先驱；先兆"},{w:"foresight",m:"先见之明"},
+      {w:"foretell",m:"预言，预测"},{w:"forestall",m:"预先阻止，先发制人"},{w:"foreshadow",m:"预示，预兆"},
+    ],
+    examples: [
+      {en:"Her early interest in airplanes <b>foreshadowed</b> her later career as a pilot.", zh:"她早期对飞机的兴趣预示着她之后当飞行员的职业。"},
+      {en:"She had had the <b>foresight</b> to prepare herself financially in case of an accident.", zh:"她有先见之明，经济上作了准备以防万一发生事故。"},
+      {en:"His comments were meant to <b>forestall</b> criticism of his proposal.", zh:"他发表评语是意图预先阻止对于他计划的批评。"},
+    ]
+  },
+  {
+    prefix: "pre-",
+    meaning: "before; beforehand",
+    zh: "之前；提前；预先",
+    color: "#CF8A10",
+    note: "pre- 强调时间顺序上的「提前」，也引申出倾向性（predilection）、先决条件（prerequisite）等。",
+    words: [
+      {w:"precede",m:"先于……发生；领先"},{w:"preclude",m:"阻止，妨碍"},{w:"preliminary",m:"预备的；初步的"},
+      {w:"precursor",m:"先驱；前兆"},{w:"predecessor",m:"前任；前身"},{w:"precedent",m:"先例；惯例"},
+      {w:"presuppose",m:"预先假定"},{w:"prerequisite",m:"先决条件"},{w:"predilection",m:"偏爱，偏好"},
+      {w:"preempt",m:"先发制人；抢先"},{w:"prescient",m:"有预见力的"},
+    ],
+    examples: [
+      {en:"An epidemic on this scale is without <b>precedent</b>.", zh:"如此规模的流行病是史无前例的。"},
+      {en:"A reasonable proficiency in English is a <b>prerequisite</b> for the course.", zh:"掌握一定程度的英语是学习这门课程的先决条件。"},
+      {en:"The discussions were <b>preliminary</b> to preparing a policy paper.", zh:"这些讨论是为制定政策文件作准备的。"},
+    ]
+  },
+  {
+    prefix: "pro-",
+    meaning: "forward; forth",
+    zh: "向前；突出；倾向",
+    color: "#C04E25",
+    note: "pro- 表示向前突出（prominent、protrude），也引申为对未来的展望（prospect）和强烈倾向（proclivity）。",
+    words: [
+      {w:"protrude",m:"突出，伸出"},{w:"prominent",m:"突起的；显眼的"},{w:"pronounced",m:"明显的；突出的"},
+      {w:"prospect",m:"前景；展望"},{w:"prolific",m:"多产的；丰富的"},{w:"provoke",m:"激怒；引起；挑衅"},
+      {w:"promulgate",m:"颁布；传播"},{w:"proponent",m:"支持者；提议者"},
+      {w:"protracted",m:"持久的；旷日持久的"},{w:"proclivity",m:"倾向；癖好"},
+    ],
+    examples: [
+      {en:"Country music was undoubtedly one of the forerunners of rock and roll.", zh:"乡村音乐无疑是摇滚乐的先导之一。"},
+      {en:"The company has always been at the forefront of science and technology.", zh:"该公司在科学技术方面始终处于领先地位。"},
+    ]
+  },
+  {
+    prefix: "post- / retro-",
+    meaning: "after / backward",
+    zh: "之后；向后；追溯",
+    color: "#5A7FA8",
+    note: "post- 表示时间上的「之后」；retro- 表示「向后看」，常有溯及既往、退步之意。",
+    words: [
+      {w:"postpone",m:"推迟，延期"},{w:"posterity",m:"后代，后世"},{w:"postscript",m:"附言（P.S.）"},
+      {w:"retroactive",m:"有追溯效力的"},{w:"retrograde",m:"退步的，倒退的"},
+      {w:"retrospect",m:"回顾；回想"},{w:"retroactively",m:"追溯地；溯及既往地"},
+    ],
+    examples: [
+      {en:"His trial has been <b>postponed</b> indefinitely.", zh:"对他的审判被无限期推迟了。"},
+      {en:"The legislation is <b>retroactive</b> to 1st June.", zh:"这条法规可追溯到 6 月 1 日。"},
+      {en:"In <b>retrospect</b>, I wonder if we should have done more.", zh:"回想起来，我怀疑我们是否应该做得更多。"},
+    ]
+  },
+  {
+    prefix: "super-",
+    meaning: "above; beyond",
+    zh: "在上；超越；优于",
+    color: "#8A5BAF",
+    note: "super- 表示「凌驾其上」，引申为监督（supervise）、取代（supersede）、表面（superficial）。",
+    words: [
+      {w:"supreme",m:"至高无上的；极度的"},{w:"superlative",m:"极佳的；最高级"},
+      {w:"superior",m:"优于……的；高傲的"},{w:"insuperable",m:"无法克服的；不可逾越的"},
+      {w:"supervise",m:"监督；管理"},{w:"superimpose",m:"叠加；融合"},
+      {w:"supersede",m:"取代；代替"},{w:"superficial",m:"肤浅的；表面的"},
+    ],
+    examples: [
+      {en:"The theory has been <b>superseded</b> by more recent research.", zh:"这一理论已为新近的研究所取代。"},
+      {en:"Despite their <b>superficial</b> similarities, the two novels are in fact very different.", zh:"这两本小说尽管表面上有相似之处，但实际上大不一样。"},
+      {en:"Eastern themes <b>superimposed</b> onto Western architecture.", zh:"东方主题融入了西方建筑中。"},
+    ]
+  },
+  {
+    prefix: "inter-",
+    meaning: "between; among",
+    zh: "之间；相互；介入",
+    color: "#2E8F8A",
+    note: "inter- 表示「在……之间」，引申为相互影响（interact）、干预介入（intervene）、居中调解（intermediate）。",
+    words: [
+      {w:"interact",m:"相互影响；互动"},{w:"intersect",m:"相交；横截"},{w:"intervene",m:"干预；介入"},
+      {w:"interchange",m:"相互交换；互换"},{w:"interweave",m:"交织；交错"},
+      {w:"intercede",m:"斡旋；说情；调解"},{w:"intermediate",m:"中间的；n. 调解人"},
+      {w:"interval",m:"间隔；间隙"},{w:"interchangeable",m:"可互换的；可替代的"},
+      {w:"interplay",m:"相互作用；相互影响"},
+    ],
+    examples: [
+      {en:"Anxiety can <b>interfere</b> with children's performance at school.", zh:"忧虑紧张会影响孩子在学校的表现。"},
+      {en:"He served as an <b>intermediary</b> between the workers and the executives.", zh:"他充当工人和行政官员们的调解员。"},
+      {en:"The world is becoming increasingly <b>interdependent</b>.", zh:"世界正变得越来越需要相互依存。"},
+    ]
+  },
+  {
+    prefix: "sub-",
+    meaning: "under; from under",
+    zh: "在下；次要；从属",
+    color: "#9E6B4E",
+    note: "sub- 表示「在……之下」，引申为次要/从属（subordinate），也可指基础/支撑（substance）。",
+    words: [
+      {w:"submerge",m:"淹没；使沉浸"},{w:"subordinate",m:"次要的；n. 下属"},
+      {w:"subservient",m:"屈从的；卑躬屈膝的"},{w:"substantiate",m:"证明；证实"},
+      {w:"substantial",m:"大量的；重要的"},{w:"subvert",m:"推翻；颠覆"},
+      {w:"subside",m:"平息；下陷"},{w:"subsume",m:"把……归入；包含于"},
+      {w:"subdue",m:"征服；压制；使顺从"},{w:"succumb",m:"屈从；屈服"},
+    ],
+    examples: [
+      {en:"He offered no evidence to <b>substantiate</b> his claim.", zh:"他拿不出什么证据来证明他的说法。"},
+      {en:"Safety considerations were <b>subordinated</b> to commercial interests.", zh:"商业利益置于安全考虑之上。"},
+      {en:"We have the support of a <b>substantial</b> number of parents.", zh:"我们有相当多的家长的支持。"},
+    ]
+  },
+];
+
+const WORD_ROOT_MAP = {
+  // fore-
+  "foresight":"fore-", "forestall":"fore-", "foretell":"fore-",
+  // pre-
+  "precede":"pre-", "preclude":"pre-", "preliminary":"pre-", "precursor":"pre-",
+  "precedent":"pre-", "presuppose":"pre-", "predate":"pre-", "prescribe":"pre-",
+  "prescient":"pre-", "preempt":"pre-",
+  // pro-
+  "prominent":"pro-", "profound":"pro-", "provoke":"pro-", "prolific":"pro-",
+  "proclamation":"pro-", "protracted":"pro-", "proponent":"pro-",
+  "promulgate":"pro-", "provocative":"pro-",
+  // retro-
+  "retroactively":"retro-",
+  // super-
+  "superficial":"super-", "supersede":"super-", "insuperable":"super-",
+  // inter-
+  "intersect":"inter-", "interchangeable":"inter-", "interplay":"inter-", "intercede":"inter-",
+  // sub-
+  "subordinate":"sub-", "substantiate":"sub-", "subvert":"sub-",
+  "subside":"sub-", "subsume":"sub-", "subdue":"sub-", "succumb":"sub-",
+};
+
+// =============================================
+// DIRECT HITS DATA
+// =============================================
+const DH_ALL_SET = new Set(["ambivalent", "contradictory", "anomaly", "deviation", "atypical", "sarcastic", "sardonic", "snide", "mock", "derisive", "taunting", "stinging", "dearth", "paucity", "scarcity", "prattle", "incessant", "wry", "droll", "unconventional", "unorthodox", "outlandish", "bizarre", "outrageous", "painstaking", "meticulous", "exacting", "audacious", "indifferent", "apathetic", "soporific", "futile", "diffident", "assertive", "succumb", "pragmatic", "sensible", "evocation", "presumptuous", "overbearing", "impertinent", "overstep", "recalcitrant", "obstinate", "obdurate", "boon", "bane", "bolster", "clandestine", "surreptitious", "affable", "amiable", "genial", "austere", "austerity", "ornate", "altruistic", "ambiguous", "elated", "upbraid", "reproach", "castigate", "censure", "rebuke", "scold", "nostalgia", "conjecture", "supposition", "plausible", "obsolete", "archaic", "antiquated", "ubiquitous", "auspicious", "propitious", "morose", "despondent", "mournful", "impasse", "deadlock", "stalemate", "verdant", "unscrupulous", "resolute", "anachronism", "belie", "mitigate", "mollify", "assuage", "alleviate", "covet", "antithesis", "antipode", "fathom", "epiphany", "prototype", "aloof", "trite", "hackneyed", "banal", "platitudinous", "insipid", "cliche", "antecedent", "precursor", "forerunner", "prudent", "aesthetic", "paradox", "enigmatic", "inscrutable", "baffle", "acquiesce", "credulous", "unsophisticated", "jaded", "autonomous", "prodigious", "indigenous", "endemic", "prevalent", "pervasive", "pandemic", "fortitude", "diminutive", "trivial", "minutiae", "trifling", "exhort", "implore", "antipathy", "animosity", "rancor", "detest", "digress", "ramble", "tenacious", "tenacity", "indulgent", "divisive", "polarize", "dissension", "nebulous", "vague", "analogy", "analogous", "fleeting", "ephemeral", "penchant", "predilection", "inclination", "capricious", "mercurial", "wane", "boorish", "uncouth", "crass", "vulgar", "crude", "indignant", "innuendo", "insinuation", "thwart", "stymie", "adroit", "deft", "adept", "dexterous", "nimble", "admonish", "vigilant", "incontrovertible", "indisputable", "voracious", "ravenous", "insatiable", "callous", "intrepid", "undaunted", "nonchalant", "convoluted", "intricate", "itinerant", "sedentary", "omnipotence", "poignant", "heartrending", "impetus", "bucolic", "rustic", "pastoral", "equanimity", "unflappable", "composure", "panache", "verve", "flamboyant", "provocative", "demure", "placid", "fortuitous", "dispel", "amalgam", "viable", "feasible", "anguish", "agonize", "torment", "intemperate", "restraint", "inimical", "superficial", "laud", "extol", "tout", "acclaim", "beguiled", "conviction", "concur", "voluptuous", "dismissive", "disregard", "disparage", "belittle", "pompous", "cryptic", "subtle", "disparity", "curtail", "innocuous", "diatribe", "tirade", "abusive", "denunciation", "charlatan", "skeptic", "rhetorician", "eloquent", "hedonist", "ascetic", "raconteur", "anecdote", "iconoclast", "dilettante", "partisan", "mentor", "acolyte", "villainous", "demagogue", "automation", "recluse", "solitary", "seclude", "bungler", "inept", "clairvoyant", "prognosticator", "pundit", "zealot", "neophyte", "novice", "greenhorn", "benefactor", "patron", "beneficiary", "dissembler", "proponent", "advocate", "prodigy", "oracle", "misanthrope", "innovator", "sycophant", "obsequious", "haughty", "squandered", "stoic", "reprobate", "renegade", "draconian", "laconic", "succinct", "terse", "concise", "spartan", "arduous", "halcyon", "sophistry", "fallacious", "chimerical", "ostracize", "impecunious", "affluent", "nefarious", "jovial", "jocular", "dirge", "maudlin", "quixotic", "pandemonium", "martinet", "fiasco", "debacle", "bowdlerize", "galvanize", "picayune", "gerrymander", "maverick", "nonconformist", "juggernaut", "serendipity", "zenith", "apex", "nadir", "despoiled", "extinguish", "expunge", "expurgate", "eccentric", "extricate", "exemplary", "enumerate", "elusive", "omniscient", "exorbitant", "grandiose", "rewind", "reverse", "repudiate", "recant", "renounce", "disavow", "redundant", "relinquish", "resilient", "adversity", "reaffirm", "reticent", "rebuff", "renovate", "rejuvenate", "resurgent", "deleterious", "decry", "downcast", "deject", "forlorn", "denounce", "demise", "debunk", "tarnish", "tactless", "deride", "devoid", "bereft", "impeccable", "implacable", "inexorable", "relentless", "incoherent", "insurmountable", "irreverent", "circumspect", "circuitous", "circumvent", "circumscribe", "magnanimous", "resentment", "revenge", "erroneous", "uncorroborated", "momentous", "mellifluous", "ominous", "menace", "portend", "foretell", "acrimonious", "rancorous", "chronicle", "acerbic", "acute", "exacerbate", "copious", "abstemious", "malodorous", "tedious", "fatigue", "synopsis", "allusion", "precis", "simile", "metaphor", "personification", "irony", "satire", "lampoon", "parody", "hyperbole", "caricature", "epic", "saga", "euphony", "cacophony", "foreshadow", "subplot", "memoir", "candid", "eulogy", "catalyst", "caustic", "crystallize", "osmosis", "virulent", "empirical", "daunting", "intimidate", "entomology", "gestate", "paradigm", "entrepreneur", "lucrative", "extravagant", "avarice", "plethora", "surfeit", "glut", "destitute", "improvise", "indigent", "opulent", "munificent", "parsimonious", "stingy", "depreciation", "remunerate", "accord", "enlighten", "appeasement", "concession", "nullify", "triumvirate", "pretext", "watershed", "consensus", "autocrat", "despot", "manifesto", "enfranchise", "disenfranchise", "coerce", "egalitarian", "demarcation", "inquisition", "stigmatize", "heresy", "ameliorate", "contiguous", "archipelago", "proximity", "desiccate", "pertinent", "complicity", "exonerate", "exculpate", "precedent", "unprecedented", "malfeasance", "misconduct", "blatant", "arrest", "gravity", "precipitate", "relief", "check", "flag", "discriminating", "connoisseur", "eclipse", "coin", "stock", "currency", "bent", "court", "negotiate", "temper", "pedestrian", "impediment", "expedite", "cavalier", "antagonism", "sanction", "compromise", "channel", "lambaste", "quiescent", "provisional", "lurid", "truculent", "pugnacious", "belligerent", "defiant", "latitude", "propitiate", "elan", "perfunctory", "aplomb", "self-assurance", "opacity", "impenetrable", "obscure", "opaque", "craven", "venal", "corrupt", "bribery", "licentious", "dissolute", "immoral", "noxious", "superfluous", "extraneous", "duplicitous", "deceptive", "profligate", "squander", "insidious", "vacuous", "inane", "vapid", "harbinger", "portent", "presage", "calamitous", "omen", "beleaguer", "beset", "burgeon", "imperious", "domineer", "arrogant", "petulant", "peevish", "irritable", "complaisant", "fawn", "subservient", "intransigent", "intractable", "redolent", "fragrance", "exude", "chicanery", "subterfuge", "conundrum", "slight", "capitulate", "disheartening", "dismay", "apocryphal", "magisterial", "authoritative", "plasticity", "malleable", "pliable", "chagrin", "distress", "humiliation", "obstreperous", "boisterous", "stubborn", "idyllic", "dilapidated", "deplorable", "extemporize", "myriad", "ungainly", "clumsy", "dilatory", "tardy", "vituperative", "discordant", "trilogy", "perfidious", "treacherous", "traitorous", "deceitful", "proliferate", "dichotomy", "indomitable", "unwavering", "moribund", "nuance", "flippant", "facetious", "gullible", "florid", "excoriating", "scathing", "interloper", "intruder", "cerebral", "visceral", "nonplussed", "confounded", "bewilder", "ignominious", "disgraceful", "idiosyncrasy", "peculiar", "censorious", "captious", "consternation", "didactic", "edify", "elucidate", "effusive", "prolific", "furor", "uproar", "commotion", "paranoia", "irrational", "suspicious", "paranoid", "marginal", "peripheral", "obfuscate", "flummox", "spate", "ineffable", "indescribable", "histrionic", "overwrought", "placate", "soothe", "appease", "eschew", "stopgap", "flotsam", "wreckage", "debris", "restitution", "compensate", "churlish", "sullen", "surly", "disquieting", "perspicacious", "prescient", "discerning", "insightful", "perceptive", "eclectic", "hiatus", "vertiginous", "vertigo", "esoteric", "arcane", "supercilious", "cupidity", "adulterate", "debase", "underwrite", "discomfited", "taciturn", "shrewd", "astute", "sinecure", "lugubrious", "cosmopolitan", "provincial", "parochial", "insular", "fecund", "ostentatious", "pretentious", "resplendent", "guile", "sanguine", "scintillating", "revitalize", "pristine", "rampant", "pernicious", "oblivious", "refractory", "utopia", "garrulous", "verbose", "loquacious", "voluble", "convivial", "brusque", "curt", "blunt", "tepid", "half-hearted", "protean", "solicitous", "disingenuous", "venerate", "revere", "contentious", "disputatious", "preclude", "compunction", "contrition", "remorse", "demography", "aphorism", "axiom"]);
+VOCAB.forEach(v => { if(DH_ALL_SET.has(v.w)) v.s.push('direct_hit'); });
+const DH_NEW = [
+  {w:"abstemious",m:"adj. 节制的，有节制的（尤指饮食方面）",s:["direct_hit"]},
+  {w:"abusive",m:"adj. 辱骂的；虐待的；滥用的",s:["direct_hit"]},
+  {w:"accord",m:"n. 协议，一致；v. 给予；与……一致",s:["direct_hit"]},
+  {w:"acerbic",m:"adj. 尖刻的，辛辣的（言语或态度）",s:["direct_hit"]},
+  {w:"acolyte",m:"n. 助手，随从；侍僧",s:["direct_hit"]},
+  {w:"acrimonious",m:"adj. 尖刻的，激烈的，充满敌意的",s:["direct_hit"]},
+  {w:"acute",m:"adj. 敏锐的；尖锐的；严重的；（角）锐角的",s:["direct_hit"]},
+  {w:"adept",m:"adj. 熟练的，擅长的；n. 能手，内行",s:["direct_hit"]},
+  {w:"admonish",m:"v. 告诫，劝诫；温和地责备",s:["direct_hit"]},
+  {w:"adroit",m:"adj. 熟练的，灵巧的，机敏的",s:["direct_hit"]},
+  {w:"adulterate",m:"v. 掺假，掺杂；使纯度降低",s:["direct_hit"]},
+  {w:"adversity",m:"n. 逆境，不幸，困境",s:["direct_hit"]},
+  {w:"aesthetic",m:"adj. 美学的，审美的；n. 美感，审美观",s:["direct_hit"]},
+  {w:"affable",m:"adj. 和蔼可亲的，友善的，平易近人的",s:["direct_hit"]},
+  {w:"affluent",m:"adj. 富裕的，富足的；n. 支流",s:["direct_hit"]},
+  {w:"agonize",m:"v. 极度痛苦；苦恼，纠结",s:["direct_hit"]},
+  {w:"allusion",m:"n. 暗示，间接提及，典故",s:["direct_hit"]},
+  {w:"aloof",m:"adj. 冷漠的，超然的，疏远的",s:["direct_hit"]},
+  {w:"altruistic",m:"adj. 利他的，无私的，为他人着想的",s:["direct_hit"]},
+  {w:"amalgam",m:"n. 混合物；汞合金",s:["direct_hit"]},
+  {w:"amiable",m:"adj. 亲切的，和蔼的，友好的",s:["direct_hit"]},
+  {w:"anachronism",m:"n. 时代错误；不合时宜的人或事物",s:["direct_hit"]},
+  {w:"analogy",m:"n. 类比，类推；相似之处",s:["direct_hit"]},
+  {w:"anecdote",m:"n. 轶事，趣闻，短小故事",s:["direct_hit"]},
+  {w:"anguish",m:"n. 极度痛苦，苦恼；v. 感到痛苦",s:["direct_hit"]},
+  {w:"animosity",m:"n. 强烈的敌意，憎恨，仇视",s:["direct_hit"]},
+  {w:"antagonism",m:"n. 对抗，敌意，对立",s:["direct_hit"]},
+  {w:"antipathy",m:"n. 强烈的厌恶，反感，憎恶",s:["direct_hit"]},
+  {w:"antipode",m:"n. 对立面；地球的对跖点",s:["direct_hit"]},
+  {w:"antiquated",m:"adj. 陈旧的，过时的，古老的",s:["direct_hit"]},
+  {w:"antithesis",m:"n. 对立面；对比；对照修辞法",s:["direct_hit"]},
+  {w:"apathetic",m:"adj. 冷漠的，漠不关心的，无动于衷的",s:["direct_hit"]},
+  {w:"apex",m:"n. 顶点，最高点，顶峰",s:["direct_hit"]},
+  {w:"aphorism",m:"n. 格言，警句，箴言",s:["direct_hit"]},
+  {w:"aplomb",m:"n. 沉着，镇定，自信",s:["direct_hit"]},
+  {w:"apocryphal",m:"adj. 真实性可疑的，虚构的，杜撰的",s:["direct_hit"]},
+  {w:"appeasement",m:"n. 绥靖，安抚；妥协退让",s:["direct_hit"]},
+  {w:"archaic",m:"adj. 古老的，陈旧的，古语的",s:["direct_hit"]},
+  {w:"archipelago",m:"n. 群岛，列岛",s:["direct_hit"]},
+  {w:"arrest",m:"v. 逮捕；阻止，中止；吸引（注意力）",s:["direct_hit"]},
+  {w:"arrogant",m:"adj. 傲慢的，自大的",s:["direct_hit"]},
+  {w:"ascetic",m:"adj. 苦行的，禁欲的；n. 苦行者",s:["direct_hit"]},
+  {w:"astute",m:"adj. 精明的，敏锐的，机敏的",s:["direct_hit"]},
+  {w:"atypical",m:"adj. 非典型的，不寻常的",s:["direct_hit"]},
+  {w:"audacious",m:"adj. 大胆的，鲁莽的；无畏的",s:["direct_hit"]},
+  {w:"auspicious",m:"adj. 吉祥的，有利的，前途光明的",s:["direct_hit"]},
+  {w:"austerity",m:"n. 紧缩，简朴；严格，朴素",s:["direct_hit"]},
+  {w:"autocrat",m:"n. 独裁者，专制君主",s:["direct_hit"]},
+  {w:"automation",m:"n. 自动化",s:["direct_hit"]},
+  {w:"autonomous",m:"adj. 自治的，自主的，独立的",s:["direct_hit"]},
+  {w:"avarice",m:"n. 贪婪，贪财",s:["direct_hit"]},
+  {w:"axiom",m:"n. 公理，不证自明的真理，格言",s:["direct_hit"]},
+  {w:"baffle",m:"v. 使困惑，难倒；n. 隔板，挡板",s:["direct_hit"]},
+  {w:"bane",m:"n. 祸根，灾星；毒药",s:["direct_hit"]},
+  {w:"beguiled",m:"adj. 被迷惑的；被吸引的",s:["direct_hit"]},
+  {w:"beleaguer",m:"v. 围攻；使苦恼，使困扰",s:["direct_hit"]},
+  {w:"belittle",m:"v. 贬低，轻视，小看",s:["direct_hit"]},
+  {w:"belligerent",m:"adj. 好战的，交战的；n. 交战国",s:["direct_hit"]},
+  {w:"benefactor",m:"n. 恩人，捐助者，资助者",s:["direct_hit"]},
+  {w:"bent",m:"n. 天赋，爱好，倾向；adj. 弯曲的",s:["direct_hit"]},
+  {w:"beset",m:"v. 困扰，包围，袭击",s:["direct_hit"]},
+  {w:"bewilder",m:"v. 使困惑，使不知所措",s:["direct_hit"]},
+  {w:"bizarre",m:"adj. 奇异的，怪诞的",s:["direct_hit"]},
+  {w:"blatant",m:"adj. 公然的，明目张胆的，露骨的",s:["direct_hit"]},
+  {w:"blunt",m:"adj. 直言不讳的；钝的；v. 使迟钝，减弱",s:["direct_hit"]},
+  {w:"boisterous",m:"adj. 喧闹的，吵闹的，欢闹的",s:["direct_hit"]},
+  {w:"bolster",m:"v. 支撑，加强，鼓励；n. 长枕",s:["direct_hit"]},
+  {w:"boon",m:"n. 恩惠，好处，福利",s:["direct_hit"]},
+  {w:"boorish",m:"adj. 粗俗的，粗鲁的，没有教养的",s:["direct_hit"]},
+  {w:"bowdlerize",m:"v. 删去（书中）被认为不雅的内容",s:["direct_hit"]},
+  {w:"bribery",m:"n. 贿赂，行贿受贿",s:["direct_hit"]},
+  {w:"brusque",m:"adj. 生硬的，唐突的，无礼的",s:["direct_hit"]},
+  {w:"bucolic",m:"adj. 田园的，乡村的，牧歌式的",s:["direct_hit"]},
+  {w:"bungler",m:"n. 笨手笨脚的人，工作粗心的人",s:["direct_hit"]},
+  {w:"burgeon",m:"v. 迅速生长，蓬勃发展",s:["direct_hit"]},
+  {w:"cacophony",m:"n. 刺耳的声音，嘈杂声，不和谐音",s:["direct_hit"]},
+  {w:"calamitous",m:"adj. 灾难性的，极其严重的",s:["direct_hit"]},
+  {w:"callous",m:"adj. 冷酷无情的，麻木不仁的",s:["direct_hit"]},
+  {w:"candid",m:"adj. 坦白的，直率的；（照片）未经摆姿势的",s:["direct_hit"]},
+  {w:"capitulate",m:"v. 投降，妥协，让步",s:["direct_hit"]},
+  {w:"capricious",m:"adj. 反复无常的，任性的，善变的",s:["direct_hit"]},
+  {w:"captious",m:"adj. 挑剔的，吹毛求疵的，爱批评的",s:["direct_hit"]},
+  {w:"caricature",m:"n. 漫画，讽刺画；夸张的描述；v. 讽刺漫画",s:["direct_hit"]},
+  {w:"castigate",m:"v. 严厉批评，惩罚，斥责",s:["direct_hit"]},
+  {w:"catalyst",m:"n. 催化剂；促使变化的人或事物",s:["direct_hit"]},
+  {w:"caustic",m:"adj. 腐蚀性的；讽刺的，尖刻的",s:["direct_hit"]},
+  {w:"cavalier",m:"adj. 漫不经心的，轻率的；傲慢的",s:["direct_hit"]},
+  {w:"censorious",m:"adj. 爱批评的，挑剔的，苛责的",s:["direct_hit"]},
+  {w:"censure",m:"v./n. 谴责，批评，严厉指责",s:["direct_hit"]},
+  {w:"cerebral",m:"adj. 大脑的；智识的，理性的",s:["direct_hit"]},
+  {w:"chagrin",m:"n. 懊恼，羞愤，失望",s:["direct_hit"]},
+  {w:"channel",m:"v. 引导，集中（精力等）；n. 渠道，频道",s:["direct_hit"]},
+  {w:"charlatan",m:"n. 骗子，江湖骗子，冒充内行的人",s:["direct_hit"]},
+  {w:"check",m:"v. 抑制，阻止；核查；n. 阻止；核查",s:["direct_hit"]},
+  {w:"chicanery",m:"n. 诡辩，欺骗，诡计",s:["direct_hit"]},
+  {w:"chimerical",m:"adj. 空想的，荒诞的，不可实现的",s:["direct_hit"]},
+  {w:"chronicle",m:"n. 编年史，记事；v. 记录，把……载入史册",s:["direct_hit"]},
+  {w:"churlish",m:"adj. 粗鲁的，脾气坏的，吝啬的",s:["direct_hit"]},
+  {w:"circuitous",m:"adj. 迂回的，绕弯的，间接的",s:["direct_hit"]},
+  {w:"circumscribe",m:"v. 限制，约束；画……的外接圆",s:["direct_hit"]},
+  {w:"circumspect",m:"adj. 谨慎的，小心的，慎重的",s:["direct_hit"]},
+  {w:"clairvoyant",m:"adj./n. 有超感知觉的（人），有预知能力的（人）",s:["direct_hit"]},
+  {w:"cliche",m:"n. 陈词滥调，老套；adj. 陈腐的",s:["direct_hit"]},
+  {w:"clumsy",m:"adj. 笨拙的，不灵活的",s:["direct_hit"]},
+  {w:"coerce",m:"v. 强迫，胁迫",s:["direct_hit"]},
+  {w:"coin",m:"v. 创造（新词），铸造（硬币）；n. 硬币",s:["direct_hit"]},
+  {w:"commotion",m:"n. 骚动，混乱，喧哗",s:["direct_hit"]},
+  {w:"compensate",m:"v. 补偿，赔偿，弥补",s:["direct_hit"]},
+  {w:"complaisant",m:"adj. 顺从的，讨好的，殷勤的",s:["direct_hit"]},
+  {w:"complicity",m:"n. 同谋，共谋，串通",s:["direct_hit"]},
+  {w:"composure",m:"n. 镇静，沉着，冷静",s:["direct_hit"]},
+  {w:"compromise",m:"n./v. 妥协，折中；危及，损害",s:["direct_hit"]},
+  {w:"compunction",m:"n. 内疚，懊悔，良心上的不安",s:["direct_hit"]},
+  {w:"concession",m:"n. 让步，妥协；特许权",s:["direct_hit"]},
+  {w:"concise",m:"adj. 简洁的，简明扼要的",s:["direct_hit"]},
+  {w:"confounded",m:"adj. 困惑的，迷惑的；v. 使困惑",s:["direct_hit"]},
+  {w:"connoisseur",m:"n. 鉴赏家，行家，内行",s:["direct_hit"]},
+  {w:"consensus",m:"n. 共识，一致意见，舆论",s:["direct_hit"]},
+  {w:"consternation",m:"n. 惊愕，惊慌，不安",s:["direct_hit"]},
+  {w:"contiguous",m:"adj. 毗邻的，接触的，相邻的",s:["direct_hit"]},
+  {w:"contradictory",m:"adj. 矛盾的，相互对立的",s:["direct_hit"]},
+  {w:"contrition",m:"n. 悔恨，悔罪，痛悔",s:["direct_hit"]},
+  {w:"conundrum",m:"n. 难题，难以解决的问题；谜语",s:["direct_hit"]},
+  {w:"conviction",m:"n. 坚定的信念；定罪，判决",s:["direct_hit"]},
+  {w:"convivial",m:"adj. 欢乐的，友好的，适合交际的",s:["direct_hit"]},
+  {w:"convoluted",m:"adj. 复杂的，难懂的；盘绕的",s:["direct_hit"]},
+  {w:"corrupt",m:"adj. 腐败的，堕落的；v. 腐化，贿赂",s:["direct_hit"]},
+  {w:"cosmopolitan",m:"adj. 世界性的，国际化的；见多识广的",s:["direct_hit"]},
+  {w:"court",m:"v. 追求；博取；招致（风险等）；n. 法院，球场",s:["direct_hit"]},
+  {w:"covet",m:"v. 贪图，垂涎，渴望得到",s:["direct_hit"]},
+  {w:"crass",m:"adj. 愚蠢的，粗俗的，迟钝的",s:["direct_hit"]},
+  {w:"craven",m:"adj. 极度懦弱的，胆怯的",s:["direct_hit"]},
+  {w:"credulous",m:"adj. 轻信的，易受骗的",s:["direct_hit"]},
+  {w:"crude",m:"adj. 粗糙的，粗鲁的；未加工的",s:["direct_hit"]},
+  {w:"cryptic",m:"adj. 神秘的，隐晦的，含义不明的",s:["direct_hit"]},
+  {w:"crystallize",m:"v. 使结晶；使明确；具体化",s:["direct_hit"]},
+  {w:"cupidity",m:"n. 贪婪，贪欲",s:["direct_hit"]},
+  {w:"currency",m:"n. 货币；流通，流行；被普遍接受",s:["direct_hit"]},
+  {w:"curt",m:"adj. 简短粗鲁的，简慢的，唐突的",s:["direct_hit"]},
+  {w:"daunting",m:"adj. 令人气馁的，使人望而生畏的",s:["direct_hit"]},
+  {w:"deadlock",m:"n. 僵局，僵持，停顿",s:["direct_hit"]},
+  {w:"debacle",m:"n. 大失败，崩溃，惨败",s:["direct_hit"]},
+  {w:"debase",m:"v. 降低价值，使堕落，贬低",s:["direct_hit"]},
+  {w:"debris",m:"n. 残骸，碎片，废墟",s:["direct_hit"]},
+  {w:"deceitful",m:"adj. 欺骗的，虚伪的，不诚实的",s:["direct_hit"]},
+  {w:"defiant",m:"adj. 挑衅的，不服从的，对抗的",s:["direct_hit"]},
+  {w:"deft",m:"adj. 灵巧的，熟练的，敏捷的",s:["direct_hit"]},
+  {w:"deject",m:"v. 使沮丧，使气馁",s:["direct_hit"]},
+  {w:"deleterious",m:"adj. 有害的，有毒的",s:["direct_hit"]},
+  {w:"demagogue",m:"n. 煽动者，蛊惑民心的政客",s:["direct_hit"]},
+  {w:"demarcation",m:"n. 划界，分界线，界限",s:["direct_hit"]},
+  {w:"demise",m:"n. 死亡，消亡；v. 让渡，遗赠",s:["direct_hit"]},
+  {w:"demography",m:"n. 人口统计学，人口学",s:["direct_hit"]},
+  {w:"demure",m:"adj. 端庄的，矜持的，谦虚的",s:["direct_hit"]},
+  {w:"denunciation",m:"n. 谴责，揭发，斥责",s:["direct_hit"]},
+  {w:"deplorable",m:"adj. 悲惨的，糟糕的，令人叹息的",s:["direct_hit"]},
+  {w:"depreciation",m:"n. 贬值，折旧；轻视",s:["direct_hit"]},
+  {w:"deride",m:"v. 嘲笑，嘲弄",s:["direct_hit"]},
+  {w:"derisive",m:"adj. 嘲弄的，嘲笑的",s:["direct_hit"]},
+  {w:"desiccate",m:"v. 使干燥，脱水；使失去活力",s:["direct_hit"]},
+  {w:"despoiled",m:"adj. 被掠夺的，被破坏的",s:["direct_hit"]},
+  {w:"despondent",m:"adj. 沮丧的，失望的，意志消沉的",s:["direct_hit"]},
+  {w:"despot",m:"n. 暴君，专制者",s:["direct_hit"]},
+  {w:"destitute",m:"adj. 贫困的，极端穷困的",s:["direct_hit"]},
+  {w:"detest",m:"v. 憎恨，厌恶",s:["direct_hit"]},
+  {w:"deviation",m:"n. 偏离，背离；偏差",s:["direct_hit"]},
+  {w:"devoid",m:"adj. 缺乏的，没有的",s:["direct_hit"]},
+  {w:"dexterous",m:"adj. 灵巧的，敏捷的，熟练的",s:["direct_hit"]},
+  {w:"diatribe",m:"n. 长篇抨击，谩骂，激烈批评",s:["direct_hit"]},
+  {w:"dichotomy",m:"n. 二分法，对立，截然不同的两类",s:["direct_hit"]},
+  {w:"didactic",m:"adj. 说教的，教训式的；寓教于乐的",s:["direct_hit"]},
+  {w:"diffident",m:"adj. 缺乏自信的，腼腆的，羞怯的",s:["direct_hit"]},
+  {w:"digress",m:"v. 离题，偏离主题",s:["direct_hit"]},
+  {w:"dilapidated",m:"adj. 破旧的，失修的，破败的",s:["direct_hit"]},
+  {w:"dilatory",m:"adj. 拖延的，迟缓的，拖拉的",s:["direct_hit"]},
+  {w:"dilettante",m:"n. 业余爱好者，半吊子；adj. 一知半解的",s:["direct_hit"]},
+  {w:"diminutive",m:"adj. 极小的，微小的；n. 指小词，爱称",s:["direct_hit"]},
+  {w:"dirge",m:"n. 挽歌，悲歌，哀乐",s:["direct_hit"]},
+  {w:"disavow",m:"v. 否认，不承认，撇清关系",s:["direct_hit"]},
+  {w:"discomfited",m:"adj. 困惑不安的；狼狈的",s:["direct_hit"]},
+  {w:"discordant",m:"adj. 不和谐的，不协调的，刺耳的",s:["direct_hit"]},
+  {w:"discriminating",m:"adj. 有鉴别力的，挑剔的，辨别力强的",s:["direct_hit"]},
+  {w:"disenfranchise",m:"v. 剥夺……的选举权或公民权",s:["direct_hit"]},
+  {w:"disgraceful",m:"adj. 可耻的，不光彩的，丢脸的",s:["direct_hit"]},
+  {w:"disheartening",m:"adj. 令人沮丧的，使人气馁的",s:["direct_hit"]},
+  {w:"dismay",m:"n. 惊慌，沮丧；v. 使沮丧，使惊愕",s:["direct_hit"]},
+  {w:"dismissive",m:"adj. 轻蔑的，不屑一顾的",s:["direct_hit"]},
+  {w:"dispel",m:"v. 驱散，消除（疑虑、恐惧等）",s:["direct_hit"]},
+  {w:"disputatious",m:"adj. 爱争论的，好辩的",s:["direct_hit"]},
+  {w:"disquieting",m:"adj. 令人不安的，使人忧虑的",s:["direct_hit"]},
+  {w:"dissembler",m:"n. 伪装者，掩饰者，虚伪的人",s:["direct_hit"]},
+  {w:"dissension",m:"n. 意见不合，纷争，不和",s:["direct_hit"]},
+  {w:"dissolute",m:"adj. 放荡的，道德败坏的，淫荡的",s:["direct_hit"]},
+  {w:"distress",m:"n. 痛苦，困苦，危难；v. 使痛苦",s:["direct_hit"]},
+  {w:"domineer",m:"v. 专横，跋扈，盛气凌人",s:["direct_hit"]},
+  {w:"downcast",m:"adj. 沮丧的，垂头丧气的",s:["direct_hit"]},
+  {w:"draconian",m:"adj. 严苛的，残酷的，极端严厉的",s:["direct_hit"]},
+  {w:"droll",m:"adj. 滑稽的，古怪有趣的",s:["direct_hit"]},
+  {w:"duplicitous",m:"adj. 两面派的，口是心非的，欺骗的",s:["direct_hit"]},
+  {w:"eclectic",m:"adj. 折中的，博采众长的",s:["direct_hit"]},
+  {w:"edify",m:"v. 启发，教导，提高（道德或智识）",s:["direct_hit"]},
+  {w:"effusive",m:"adj. 过分热情的，感情外露的，溢于言表的",s:["direct_hit"]},
+  {w:"egalitarian",m:"adj. 平等主义的；n. 平等主义者",s:["direct_hit"]},
+  {w:"elan",m:"n. 活力，热情，干劲",s:["direct_hit"]},
+  {w:"elated",m:"adj. 兴高采烈的，欢欣鼓舞的",s:["direct_hit"]},
+  {w:"eloquent",m:"adj. 雄辩的，口才流利的；有说服力的",s:["direct_hit"]},
+  {w:"elucidate",m:"v. 阐明，解释，说明",s:["direct_hit"]},
+  {w:"empirical",m:"adj. 经验主义的，以经验为依据的，实证的",s:["direct_hit"]},
+  {w:"endemic",m:"adj. 地方性的，当地特有的；（疾病）地方流行的",s:["direct_hit"]},
+  {w:"enfranchise",m:"v. 给予选举权；解放，给予自由",s:["direct_hit"]},
+  {w:"enigmatic",m:"adj. 神秘的，谜一般的，难以理解的",s:["direct_hit"]},
+  {w:"enlighten",m:"v. 启发，教导，开导",s:["direct_hit"]},
+  {w:"entomology",m:"n. 昆虫学",s:["direct_hit"]},
+  {w:"entrepreneur",m:"n. 企业家，创业者",s:["direct_hit"]},
+  {w:"ephemeral",m:"adj. 短暂的，朝生暮死的，转瞬即逝的",s:["direct_hit"]},
+  {w:"epic",m:"n. 史诗，史诗般的作品；adj. 史诗的，宏大的",s:["direct_hit"]},
+  {w:"epiphany",m:"n. 顿悟，灵感的突然涌现；主显节",s:["direct_hit"]},
+  {w:"equanimity",m:"n. 平静，镇定，泰然自若",s:["direct_hit"]},
+  {w:"erroneous",m:"adj. 错误的，不正确的",s:["direct_hit"]},
+  {w:"eulogy",m:"n. 颂词，悼词，赞辞",s:["direct_hit"]},
+  {w:"euphony",m:"n. 悦耳的声音，悦耳的语调",s:["direct_hit"]},
+  {w:"evocation",m:"n. 唤起，召唤；令人想起",s:["direct_hit"]},
+  {w:"exacting",m:"adj. 苛求的，严格的，费力的",s:["direct_hit"]},
+  {w:"excoriating",m:"adj. 严厉批评的，痛斥的",s:["direct_hit"]},
+  {w:"exculpate",m:"v. 证明无罪，使……免于责备",s:["direct_hit"]},
+  {w:"exemplary",m:"adj. 典范的，模范的；用于示范的",s:["direct_hit"]},
+  {w:"exhort",m:"v. 劝诫，督促，极力主张",s:["direct_hit"]},
+  {w:"exonerate",m:"v. 使无罪，免除（责任、义务等）",s:["direct_hit"]},
+  {w:"expunge",m:"v. 删去，抹去，清除",s:["direct_hit"]},
+  {w:"expurgate",m:"v. 删除（书中被认为不当的内容），净化",s:["direct_hit"]},
+  {w:"extemporize",m:"v. 即兴演说，即兴表演",s:["direct_hit"]},
+  {w:"extinguish",m:"v. 熄灭；消灭；扑灭（希望等）",s:["direct_hit"]},
+  {w:"extol",m:"v. 热情称赞，颂扬，赞美",s:["direct_hit"]},
+  {w:"extravagant",m:"adj. 奢侈的，铺张的；过度的，夸张的",s:["direct_hit"]},
+  {w:"extricate",m:"v. 解救，使解脱，使摆脱",s:["direct_hit"]},
+  {w:"exude",m:"v. 散发，渗出；流露（感情等）",s:["direct_hit"]},
+  {w:"fallacious",m:"adj. 谬误的，错误的，基于错误推理的",s:["direct_hit"]},
+  {w:"fathom",m:"v. 理解，测量水深；n. 英寻（水深单位）",s:["direct_hit"]},
+  {w:"fatigue",m:"n. 疲劳，疲倦；v. 使疲劳",s:["direct_hit"]},
+  {w:"fawn",m:"v. 奉承，讨好，谄媚；n. 小鹿",s:["direct_hit"]},
+  {w:"feasible",m:"adj. 可行的，可实现的，切实可行的",s:["direct_hit"]},
+  {w:"fecund",m:"adj. 多产的，肥沃的，生育力强的",s:["direct_hit"]},
+  {w:"fiasco",m:"n. 惨败，大失败，彻底的失败",s:["direct_hit"]},
+  {w:"flag",m:"v. 疲倦，减退，标记；n. 旗帜",s:["direct_hit"]},
+  {w:"flamboyant",m:"adj. 艳丽的，炫耀的，引人注目的",s:["direct_hit"]},
+  {w:"fleeting",m:"adj. 短暂的，飞逝的，转瞬即逝的",s:["direct_hit"]},
+  {w:"flippant",m:"adj. 轻率的，不严肃的，不尊重的",s:["direct_hit"]},
+  {w:"florid",m:"adj. 华丽的，过于装饰的；面色红润的",s:["direct_hit"]},
+  {w:"flotsam",m:"n. 漂流残骸；无用的东西，被遗弃的人",s:["direct_hit"]},
+  {w:"flummox",m:"v. 使困惑，使茫然，使不知所措",s:["direct_hit"]},
+  {w:"forlorn",m:"adj. 孤苦的，被遗弃的；几乎无望的",s:["direct_hit"]},
+  {w:"fortuitous",m:"adj. 偶然的，碰巧的；幸运的",s:["direct_hit"]},
+  {w:"fragrance",m:"n. 香味，芳香，香气",s:["direct_hit"]},
+  {w:"furor",m:"n. 极度兴奋，狂热；骚动，轩然大波",s:["direct_hit"]},
+  {w:"futile",m:"adj. 无用的，徒劳的，无效的",s:["direct_hit"]},
+  {w:"galvanize",m:"v. 激励，激发，刺激行动；镀锌",s:["direct_hit"]},
+  {w:"garrulous",m:"adj. 喋喋不休的，话多的，唠叨的",s:["direct_hit"]},
+  {w:"genial",m:"adj. 亲切友好的，和蔼的，温暖的",s:["direct_hit"]},
+  {w:"gerrymander",m:"v. 不公平地划分选区（以获得政治利益）",s:["direct_hit"]},
+  {w:"gestate",m:"v. 怀孕；逐渐形成，酝酿",s:["direct_hit"]},
+  {w:"glut",m:"n. 供过于求，大量；v. 使过饱，供应过剩",s:["direct_hit"]},
+  {w:"grandiose",m:"adj. 宏大的，浮夸的，华而不实的",s:["direct_hit"]},
+  {w:"gravity",m:"n. 重力，严重性，庄重",s:["direct_hit"]},
+  {w:"greenhorn",m:"n. 新手，没有经验的人，生手",s:["direct_hit"]},
+  {w:"guile",m:"n. 狡猾，欺骗，诡计",s:["direct_hit"]},
+  {w:"gullible",m:"adj. 容易受骗的，轻信的",s:["direct_hit"]},
+  {w:"hackneyed",m:"adj. 陈腐的，老生常谈的，缺乏新意的",s:["direct_hit"]},
+  {w:"halcyon",m:"adj. 宁静而幸福的；n. 翠鸟",s:["direct_hit"]},
+  {w:"half-hearted",m:"adj. 半心半意的，不热心的，敷衍的",s:["direct_hit"]},
+  {w:"haughty",m:"adj. 傲慢的，自大的，趾高气扬的",s:["direct_hit"]},
+  {w:"heartrending",m:"adj. 令人心碎的，极其悲痛的",s:["direct_hit"]},
+  {w:"hedonist",m:"n. 享乐主义者",s:["direct_hit"]},
+  {w:"heresy",m:"n. 异端邪说，叛教；与众不同的观点",s:["direct_hit"]},
+  {w:"hiatus",m:"n. 间断，空隙，中断",s:["direct_hit"]},
+  {w:"histrionic",m:"adj. 夸张做作的，表演性的，演戏式的",s:["direct_hit"]},
+  {w:"humiliation",m:"n. 羞辱，屈辱，丢脸",s:["direct_hit"]},
+  {w:"hyperbole",m:"n. 夸张法，夸大其词",s:["direct_hit"]},
+  {w:"iconoclast",m:"n. 破除旧习者，偶像破坏者，反传统者",s:["direct_hit"]},
+  {w:"idiosyncrasy",m:"n. 个人特癖，怪癖，特质",s:["direct_hit"]},
+  {w:"idyllic",m:"adj. 田园诗般的，宁静美好的",s:["direct_hit"]},
+  {w:"ignominious",m:"adj. 可耻的，丢脸的，不名誉的",s:["direct_hit"]},
+  {w:"immoral",m:"adj. 不道德的，邪恶的，违背道德的",s:["direct_hit"]},
+  {w:"impasse",m:"n. 僵局，陷入绝境，死路",s:["direct_hit"]},
+  {w:"impeccable",m:"adj. 完美的，无可挑剔的，无懈可击的",s:["direct_hit"]},
+  {w:"impecunious",m:"adj. 贫困的，拮据的，穷困的",s:["direct_hit"]},
+  {w:"impediment",m:"n. 障碍，阻碍；口吃",s:["direct_hit"]},
+  {w:"imperious",m:"adj. 傲慢专横的，专制的，不可抗拒的",s:["direct_hit"]},
+  {w:"impertinent",m:"adj. 无礼的，冒失的；不相关的",s:["direct_hit"]},
+  {w:"impetus",m:"n. 推动力，刺激，动力",s:["direct_hit"]},
+  {w:"implacable",m:"adj. 无法平息的，难以平息的，不可调和的",s:["direct_hit"]},
+  {w:"implore",m:"v. 恳请，哀求，乞求",s:["direct_hit"]},
+  {w:"inane",m:"adj. 无聊的，空洞的，愚蠢的",s:["direct_hit"]},
+  {w:"incessant",m:"adj. 不断的，持续不断的，无休止的",s:["direct_hit"]},
+  {w:"inclination",m:"n. 倾向，爱好，偏好；倾斜",s:["direct_hit"]},
+  {w:"incoherent",m:"adj. 语无伦次的，混乱的，不连贯的",s:["direct_hit"]},
+  {w:"incontrovertible",m:"adj. 无可争辩的，确凿的，不可置疑的",s:["direct_hit"]},
+  {w:"indescribable",m:"adj. 难以形容的，无法描述的",s:["direct_hit"]},
+  {w:"indifferent",m:"adj. 漠不关心的，冷淡的；平庸的",s:["direct_hit"]},
+  {w:"indigent",m:"adj. 贫穷的，缺乏的，贫困的",s:["direct_hit"]},
+  {w:"indignant",m:"adj. 愤慨的，义愤填膺的",s:["direct_hit"]},
+  {w:"indomitable",m:"adj. 不屈不挠的，无法征服的，坚强的",s:["direct_hit"]},
+  {w:"indulgent",m:"adj. 纵容的，放任的，溺爱的",s:["direct_hit"]},
+  {w:"ineffable",m:"adj. 无法用言语表达的，难以名状的",s:["direct_hit"]},
+  {w:"inept",m:"adj. 笨拙的，无能的，不称职的",s:["direct_hit"]},
+  {w:"inexorable",m:"adj. 不可阻挡的，无情的，无法改变的",s:["direct_hit"]},
+  {w:"inimical",m:"adj. 有害的，敌意的，不利的",s:["direct_hit"]},
+  {w:"innovator",m:"n. 革新者，创新者",s:["direct_hit"]},
+  {w:"innuendo",m:"n. 影射，暗示，含沙射影",s:["direct_hit"]},
+  {w:"inquisition",m:"n. 严厉审查，宗教裁判所，彻底调查",s:["direct_hit"]},
+  {w:"insatiable",m:"adj. 贪得无厌的，无法满足的",s:["direct_hit"]},
+  {w:"inscrutable",m:"adj. 高深莫测的，难以理解的，神秘的",s:["direct_hit"]},
+  {w:"insidious",m:"adj. 潜伏的，暗中为害的，狡猾的",s:["direct_hit"]},
+  {w:"insightful",m:"adj. 有深刻见解的，洞察力强的",s:["direct_hit"]},
+  {w:"insinuation",m:"n. 暗示，旁敲侧击，含沙射影",s:["direct_hit"]},
+  {w:"insipid",m:"adj. 无味的，乏味的，无聊的",s:["direct_hit"]},
+  {w:"insular",m:"adj. 孤立的，思想狭隘的，海岛的",s:["direct_hit"]},
+  {w:"insurmountable",m:"adj. 无法克服的，不可逾越的",s:["direct_hit"]},
+  {w:"intemperate",m:"adj. 无节制的，放纵的；过激的",s:["direct_hit"]},
+  {w:"interloper",m:"n. 闯入者，干涉者，非法竞争者",s:["direct_hit"]},
+  {w:"intimidate",m:"v. 恐吓，威胁，胁迫",s:["direct_hit"]},
+  {w:"intractable",m:"adj. 难以管理的，棘手的，顽固的",s:["direct_hit"]},
+  {w:"intransigent",m:"adj. 不妥协的，强硬的，固执的",s:["direct_hit"]},
+  {w:"intrepid",m:"adj. 无畏的，勇敢的，英勇的",s:["direct_hit"]},
+  {w:"intruder",m:"n. 闯入者，入侵者",s:["direct_hit"]},
+  {w:"irony",m:"n. 讽刺，反语；出人意料的事",s:["direct_hit"]},
+  {w:"irrational",m:"adj. 不理性的，不合理的，荒谬的",s:["direct_hit"]},
+  {w:"irreverent",m:"adj. 不尊重的，无礼的，不敬的",s:["direct_hit"]},
+  {w:"irritable",m:"adj. 易怒的，烦躁的，急躁的",s:["direct_hit"]},
+  {w:"itinerant",m:"adj. 巡回的，流动的；n. 巡回工作者",s:["direct_hit"]},
+  {w:"jaded",m:"adj. 疲倦的，厌倦的，麻木的",s:["direct_hit"]},
+  {w:"jocular",m:"adj. 幽默的，诙谐的，爱开玩笑的",s:["direct_hit"]},
+  {w:"jovial",m:"adj. 快活的，爽朗的，友善的",s:["direct_hit"]},
+  {w:"juggernaut",m:"n. 势不可挡的力量，庞大的事物",s:["direct_hit"]},
+  {w:"laconic",m:"adj. 简洁的，言简意赅的",s:["direct_hit"]},
+  {w:"lampoon",m:"v./n. 讽刺，嘲讽；讽刺文章",s:["direct_hit"]},
+  {w:"latitude",m:"n. 纬度；自由，空间，回旋余地",s:["direct_hit"]},
+  {w:"laud",m:"v. 称赞，颂扬；n. 赞美诗",s:["direct_hit"]},
+  {w:"licentious",m:"adj. 放荡的，淫荡的，不道德的",s:["direct_hit"]},
+  {w:"loquacious",m:"adj. 话多的，饶舌的，多嘴的",s:["direct_hit"]},
+  {w:"lucrative",m:"adj. 有利可图的，赚钱的，利润丰厚的",s:["direct_hit"]},
+  {w:"lugubrious",m:"adj. 忧郁的，悲哀的，阴郁的",s:["direct_hit"]},
+  {w:"lurid",m:"adj. 耸人听闻的，骇人的；色彩刺眼的",s:["direct_hit"]},
+  {w:"magisterial",m:"adj. 权威的，威严的；地方官的",s:["direct_hit"]},
+  {w:"magnanimous",m:"adj. 宽宏大量的，慷慨的，大度的",s:["direct_hit"]},
+  {w:"malfeasance",m:"n. 失职，渎职，不法行为",s:["direct_hit"]},
+  {w:"malleable",m:"adj. 可塑的，有延展性的；顺从的",s:["direct_hit"]},
+  {w:"malodorous",m:"adj. 气味难闻的，有恶臭的",s:["direct_hit"]},
+  {w:"manifesto",m:"n. 宣言，声明，政治纲领",s:["direct_hit"]},
+  {w:"marginal",m:"adj. 边缘的，微小的，微不足道的",s:["direct_hit"]},
+  {w:"martinet",m:"n. 严格执行纪律者，铁腕人物",s:["direct_hit"]},
+  {w:"maudlin",m:"adj. 感情用事的，易伤感的，醉后伤感的",s:["direct_hit"]},
+  {w:"maverick",m:"n. 特立独行者，独行侠；adj. 不随大流的",s:["direct_hit"]},
+  {w:"mellifluous",m:"adj. 悦耳动听的，音调甜美的",s:["direct_hit"]},
+  {w:"memoir",m:"n. 回忆录，传记，自传",s:["direct_hit"]},
+  {w:"menace",m:"n./v. 威胁，恐吓，危险",s:["direct_hit"]},
+  {w:"mentor",m:"n. 导师，顾问，指导者",s:["direct_hit"]},
+  {w:"mercurial",m:"adj. 善变的，多变的；快活的",s:["direct_hit"]},
+  {w:"metaphor",m:"n. 隐喻，暗喻",s:["direct_hit"]},
+  {w:"minutiae",m:"n. 细枝末节，微小的细节",s:["direct_hit"]},
+  {w:"misanthrope",m:"n. 厌世者，不喜欢人类的人",s:["direct_hit"]},
+  {w:"misconduct",m:"n. 行为不当，失职；v. 行为不端",s:["direct_hit"]},
+  {w:"mock",m:"v. 嘲笑，嘲弄；adj. 仿制的，模拟的",s:["direct_hit"]},
+  {w:"mollify",m:"v. 平息，安抚，缓和",s:["direct_hit"]},
+  {w:"moribund",m:"adj. 垂死的，即将消亡的",s:["direct_hit"]},
+  {w:"morose",m:"adj. 忧郁的，阴沉的，不高兴的",s:["direct_hit"]},
+  {w:"mournful",m:"adj. 悲哀的，哀伤的，令人悲痛的",s:["direct_hit"]},
+  {w:"munificent",m:"adj. 慷慨的，大方的，慷慨解囊的",s:["direct_hit"]},
+  {w:"nadir",m:"n. 最低点，谷底，至暗时刻",s:["direct_hit"]},
+  {w:"nefarious",m:"adj. 邪恶的，罪恶的，不道德的",s:["direct_hit"]},
+  {w:"negotiate",m:"v. 谈判，协商；克服（障碍等）",s:["direct_hit"]},
+  {w:"neophyte",m:"n. 新手，初学者，新信徒",s:["direct_hit"]},
+  {w:"nimble",m:"adj. 敏捷的，灵活的，反应快的",s:["direct_hit"]},
+  {w:"nonchalant",m:"adj. 漫不经心的，若无其事的，冷漠的",s:["direct_hit"]},
+  {w:"nonconformist",m:"n. 不顺从者，不遵守传统的人",s:["direct_hit"]},
+  {w:"nonplussed",m:"adj. 茫然的，不知所措的",s:["direct_hit"]},
+  {w:"nostalgia",m:"n. 怀旧，对过去的思念，乡愁",s:["direct_hit"]},
+  {w:"novice",m:"n. 新手，初学者，生手",s:["direct_hit"]},
+  {w:"noxious",m:"adj. 有害的，有毒的，有害健康的",s:["direct_hit"]},
+  {w:"obdurate",m:"adj. 顽固的，执拗的，无动于衷的",s:["direct_hit"]},
+  {w:"obfuscate",m:"v. 使模糊，混淆，使困惑",s:["direct_hit"]},
+  {w:"oblivious",m:"adj. 不注意的，忘却的，茫然不知的",s:["direct_hit"]},
+  {w:"obsequious",m:"adj. 谄媚的，奉承的，过分殷勤的",s:["direct_hit"]},
+  {w:"obsolete",m:"adj. 已废弃的，过时的，不再使用的",s:["direct_hit"]},
+  {w:"obstinate",m:"adj. 顽固的，固执的，倔强的",s:["direct_hit"]},
+  {w:"obstreperous",m:"adj. 嘈杂的，难以控制的，吵闹的",s:["direct_hit"]},
+  {w:"omen",m:"n. 预兆，征兆，吉凶",s:["direct_hit"]},
+  {w:"ominous",m:"adj. 不吉利的，预示不好的，令人担忧的",s:["direct_hit"]},
+  {w:"omnipotence",m:"n. 全能，无所不能",s:["direct_hit"]},
+  {w:"omniscient",m:"adj. 全知的，无所不知的",s:["direct_hit"]},
+  {w:"opacity",m:"n. 不透明性；晦涩，难以理解",s:["direct_hit"]},
+  {w:"opaque",m:"adj. 不透明的；晦涩难懂的",s:["direct_hit"]},
+  {w:"opulent",m:"adj. 富裕的，豪华的，丰盛的",s:["direct_hit"]},
+  {w:"oracle",m:"n. 神谕，先知；权威人士",s:["direct_hit"]},
+  {w:"ornate",m:"adj. 华丽的，装饰华美的",s:["direct_hit"]},
+  {w:"osmosis",m:"n. 渗透作用；潜移默化地学习",s:["direct_hit"]},
+  {w:"ostentatious",m:"adj. 炫耀的，卖弄的，显示的",s:["direct_hit"]},
+  {w:"ostracize",m:"v. 排斥，驱逐，孤立",s:["direct_hit"]},
+  {w:"outlandish",m:"adj. 奇异的，怪诞的，离奇的",s:["direct_hit"]},
+  {w:"outrageous",m:"adj. 骇人听闻的，令人愤慨的，荒唐的",s:["direct_hit"]},
+  {w:"overbearing",m:"adj. 傲慢的，压制性的，专横的",s:["direct_hit"]},
+  {w:"overstep",m:"v. 超越，逾越（界限）",s:["direct_hit"]},
+  {w:"overwrought",m:"adj. 过度紧张的，情绪激动的；过度装饰的",s:["direct_hit"]},
+  {w:"painstaking",m:"adj. 煞费苦心的，勤勉的，一丝不苟的",s:["direct_hit"]},
+  {w:"panache",m:"n. 神气，华丽，气派",s:["direct_hit"]},
+  {w:"pandemic",m:"n. 大流行病；adj. 大流行的，广泛流行的",s:["direct_hit"]},
+  {w:"pandemonium",m:"n. 大混乱，极度喧嚣，地狱",s:["direct_hit"]},
+  {w:"paradigm",m:"n. 范式，典型，模式",s:["direct_hit"]},
+  {w:"paradox",m:"n. 悖论，矛盾的说法；自相矛盾的人或事",s:["direct_hit"]},
+  {w:"paranoia",m:"n. 偏执狂，妄想症；不必要的多疑",s:["direct_hit"]},
+  {w:"paranoid",m:"adj. 偏执的，过度多疑的；患偏执狂的",s:["direct_hit"]},
+  {w:"parochial",m:"adj. 思想狭隘的，地方性的；堂区的",s:["direct_hit"]},
+  {w:"parody",m:"n. 模仿讽刺作品，戏仿；拙劣的模仿",s:["direct_hit"]},
+  {w:"parsimonious",m:"adj. 过分节俭的，吝啬的，小气的",s:["direct_hit"]},
+  {w:"partisan",m:"n. 党派人士，支持者；游击队员；adj. 党派的",s:["direct_hit"]},
+  {w:"pastoral",m:"adj. 田园的，乡村的；牧师的",s:["direct_hit"]},
+  {w:"patron",m:"n. 赞助人，资助者，守护神",s:["direct_hit"]},
+  {w:"peculiar",m:"adj. 奇怪的，特有的，独特的",s:["direct_hit"]},
+  {w:"pedestrian",m:"adj. 平淡无奇的，枯燥的；n. 行人",s:["direct_hit"]},
+  {w:"peevish",m:"adj. 易怒的，烦躁的，爱抱怨的",s:["direct_hit"]},
+  {w:"penchant",m:"n. 强烈爱好，倾向，嗜好",s:["direct_hit"]},
+  {w:"perceptive",m:"adj. 有洞察力的，感知敏锐的，有眼力的",s:["direct_hit"]},
+  {w:"perfidious",m:"adj. 不忠的，背叛的，奸诈的",s:["direct_hit"]},
+  {w:"pernicious",m:"adj. 有害的，致命的，恶性的",s:["direct_hit"]},
+  {w:"personification",m:"n. 拟人，化身，人格化",s:["direct_hit"]},
+  {w:"perspicacious",m:"adj. 有洞察力的，精明的，眼光敏锐的",s:["direct_hit"]},
+  {w:"pertinent",m:"adj. 相关的，切题的，恰当的",s:["direct_hit"]},
+  {w:"pervasive",m:"adj. 遍布的，渗透的，弥漫的",s:["direct_hit"]},
+  {w:"petulant",m:"adj. 脾气坏的，易怒的，任性的",s:["direct_hit"]},
+  {w:"picayune",m:"adj. 微不足道的，不重要的，小气的",s:["direct_hit"]},
+  {w:"placid",m:"adj. 平静的，温和的，安静的",s:["direct_hit"]},
+  {w:"plasticity",m:"n. 可塑性，适应性",s:["direct_hit"]},
+  {w:"platitudinous",m:"adj. 陈腐的，老生常谈的",s:["direct_hit"]},
+  {w:"plausible",m:"adj. 似乎可信的，貌似有理的",s:["direct_hit"]},
+  {w:"plethora",m:"n. 过多，过剩，大量",s:["direct_hit"]},
+  {w:"pliable",m:"adj. 柔韧的，易弯的；顺从的，易受影响的",s:["direct_hit"]},
+  {w:"poignant",m:"adj. 令人感动的，深刻的；辛酸的",s:["direct_hit"]},
+  {w:"pompous",m:"adj. 自大的，傲慢的，浮夸的",s:["direct_hit"]},
+  {w:"portent",m:"n. 预兆，凶兆，征兆",s:["direct_hit"]},
+  {w:"prattle",m:"v./n. 喋喋不休，唠叨",s:["direct_hit"]},
+  {w:"precis",m:"n. 摘要，概要；v. 写摘要",s:["direct_hit"]},
+  {w:"presage",m:"v./n. 预示，预兆",s:["direct_hit"]},
+  {w:"prevalent",m:"adj. 普遍的，流行的，盛行的",s:["direct_hit"]},
+  {w:"pristine",m:"adj. 纯洁的，原始的，崭新的",s:["direct_hit"]},
+  {w:"prodigious",m:"adj. 巨大的，惊人的，非凡的",s:["direct_hit"]},
+  {w:"prodigy",m:"n. 奇才，天才；奇事",s:["direct_hit"]},
+  {w:"profligate",m:"adj. 放荡的，挥霍无度的；n. 挥霍者",s:["direct_hit"]},
+  {w:"prognosticator",m:"n. 预测者，预言者",s:["direct_hit"]},
+  {w:"proliferate",m:"v. 激增，扩散，大量繁殖",s:["direct_hit"]},
+  {w:"propitiate",m:"v. 平息，抚慰，使和解",s:["direct_hit"]},
+  {w:"propitious",m:"adj. 吉祥的，有利的，顺利的",s:["direct_hit"]},
+  {w:"protean",m:"adj. 多变的，多才多艺的，千变万化的",s:["direct_hit"]},
+  {w:"prototype",m:"n. 原型，典型，雏形",s:["direct_hit"]},
+  {w:"provincial",m:"adj. 省的；思想狭隘的，见识浅陋的",s:["direct_hit"]},
+  {w:"proximity",m:"n. 接近，邻近，附近",s:["direct_hit"]},
+  {w:"pundit",m:"n. 权威人士，专家，评论员",s:["direct_hit"]},
+  {w:"quiescent",m:"adj. 静止的，不活动的，沉默的",s:["direct_hit"]},
+  {w:"quixotic",m:"adj. 不切实际的，幻想的，唐吉诃德式的",s:["direct_hit"]},
+  {w:"raconteur",m:"n. 善讲故事的人，故事讲述高手",s:["direct_hit"]},
+  {w:"ramble",m:"v. 漫步；漫谈，离题；n. 漫步",s:["direct_hit"]},
+  {w:"rampant",m:"adj. 猖獗的，泛滥的，蔓延的",s:["direct_hit"]},
+  {w:"rancor",m:"n. 长期的怨恨，积怨，宿怨",s:["direct_hit"]},
+  {w:"rancorous",m:"adj. 充满怨恨的，怀有深仇大恨的",s:["direct_hit"]},
+  {w:"ravenous",m:"adj. 极度饥饿的，贪婪的",s:["direct_hit"]},
+  {w:"reaffirm",m:"v. 重申，再次确认",s:["direct_hit"]},
+  {w:"rebuff",m:"v./n. 断然拒绝，冷落，回绝",s:["direct_hit"]},
+  {w:"rebuke",m:"v./n. 斥责，严厉批评，训斥",s:["direct_hit"]},
+  {w:"recluse",m:"n. 隐士，隐居者，离群索居的人",s:["direct_hit"]},
+  {w:"redolent",m:"adj. 芳香的；使人联想起……的",s:["direct_hit"]},
+  {w:"redundant",m:"adj. 多余的，冗余的；失业的",s:["direct_hit"]},
+  {w:"refractory",m:"adj. 难以管束的，顽固的；耐火的",s:["direct_hit"]},
+  {w:"relentless",m:"adj. 坚持不懈的，无情的，严酷的",s:["direct_hit"]},
+  {w:"relief",m:"n. 宽慰，救济；浮雕；高低起伏",s:["direct_hit"]},
+  {w:"relinquish",m:"v. 放弃，让出，交出",s:["direct_hit"]},
+  {w:"remorse",m:"n. 懊悔，悔恨，自责",s:["direct_hit"]},
+  {w:"remunerate",m:"v. 报酬，酬劳，给……报酬",s:["direct_hit"]},
+  {w:"renegade",m:"n. 叛徒，变节者，背叛者；adj. 叛逆的",s:["direct_hit"]},
+  {w:"reproach",m:"v./n. 责备，批评，指责",s:["direct_hit"]},
+  {w:"reprobate",m:"n. 放荡的人，堕落者；adj. 道德败坏的",s:["direct_hit"]},
+  {w:"resentment",m:"n. 愤恨，不满，怨恨",s:["direct_hit"]},
+  {w:"resolute",m:"adj. 坚定的，果断的，坚决的",s:["direct_hit"]},
+  {w:"resplendent",m:"adj. 光辉灿烂的，壮丽的，辉煌的",s:["direct_hit"]},
+  {w:"restitution",m:"n. 归还，赔偿，恢复原状",s:["direct_hit"]},
+  {w:"resurgent",m:"adj. 复苏的，再起的，重新流行的",s:["direct_hit"]},
+  {w:"reticent",m:"adj. 沉默寡言的，不爱说话的，矜持的",s:["direct_hit"]},
+  {w:"revenge",m:"n./v. 报仇，报复，复仇",s:["direct_hit"]},
+  {w:"revere",m:"v. 崇敬，尊崇，敬畏",s:["direct_hit"]},
+  {w:"reverse",m:"v. 颠倒，撤销；n. 反面；adj. 相反的",s:["direct_hit"]},
+  {w:"revitalize",m:"v. 使重新充满活力，振兴，重振",s:["direct_hit"]},
+  {w:"rewind",m:"v. 倒回，重绕",s:["direct_hit"]},
+  {w:"rhetorician",m:"n. 修辞学家，擅长辩论的人",s:["direct_hit"]},
+  {w:"rustic",m:"adj. 乡村的，田园的；粗糙的",s:["direct_hit"]},
+  {w:"saga",m:"n. 冒险故事，英雄传说，萨迦",s:["direct_hit"]},
+  {w:"sarcastic",m:"adj. 讽刺的，挖苦的，嘲弄的",s:["direct_hit"]},
+  {w:"sardonic",m:"adj. 冷嘲热讽的，讥讽的，嘲弄的",s:["direct_hit"]},
+  {w:"satire",m:"n. 讽刺，讽刺作品，讽刺手法",s:["direct_hit"]},
+  {w:"scarcity",m:"n. 缺乏，不足，稀少",s:["direct_hit"]},
+  {w:"scathing",m:"adj. 严厉的，猛烈抨击的，尖锐的",s:["direct_hit"]},
+  {w:"scintillating",m:"adj. 才华横溢的，精彩的，闪耀的",s:["direct_hit"]},
+  {w:"scold",m:"v. 责骂，申斥；n. 爱骂人的人",s:["direct_hit"]},
+  {w:"sedentary",m:"adj. 久坐不动的，以坐为主的",s:["direct_hit"]},
+  {w:"self-assurance",m:"n. 自信，自信心",s:["direct_hit"]},
+  {w:"sensible",m:"adj. 明智的，合理的；可以感知的",s:["direct_hit"]},
+  {w:"serendipity",m:"n. 意外的好运，机缘巧合",s:["direct_hit"]},
+  {w:"shrewd",m:"adj. 精明的，机敏的，有头脑的",s:["direct_hit"]},
+  {w:"simile",m:"n. 明喻，直喻",s:["direct_hit"]},
+  {w:"sinecure",m:"n. 闲职，挂名职务，肥缺",s:["direct_hit"]},
+  {w:"skeptic",m:"n. 怀疑论者，持怀疑态度的人",s:["direct_hit"]},
+  {w:"slight",m:"v. 轻视，怠慢；n. 轻视；adj. 轻微的",s:["direct_hit"]},
+  {w:"snide",m:"adj. 带有讽刺意味的，不怀好意的",s:["direct_hit"]},
+  {w:"solicitous",m:"adj. 关心的，担心的，殷切关注的",s:["direct_hit"]},
+  {w:"solitary",m:"adj. 孤独的，单独的；n. 隐士",s:["direct_hit"]},
+  {w:"soothe",m:"v. 安抚，抚慰，缓和",s:["direct_hit"]},
+  {w:"sophistry",m:"n. 诡辩，谬论，似是而非的推理",s:["direct_hit"]},
+  {w:"soporific",m:"adj. 催眠的，令人昏昏欲睡的；n. 安眠药",s:["direct_hit"]},
+  {w:"spartan",m:"adj. 斯巴达式的，朴素严格的，简朴的",s:["direct_hit"]},
+  {w:"spate",m:"n. 大量，一阵；洪水",s:["direct_hit"]},
+  {w:"squander",m:"v. 挥霍，浪费（钱财、时间等）",s:["direct_hit"]},
+  {w:"squandered",m:"adj. 被挥霍的，被浪费的",s:["direct_hit"]},
+  {w:"stalemate",m:"n. 僵局，平局，进退两难",s:["direct_hit"]},
+  {w:"stigmatize",m:"v. 给……打上耻辱标记，使蒙羞",s:["direct_hit"]},
+  {w:"stinging",m:"adj. 刺痛的，剧烈的；辛辣的，刻薄的",s:["direct_hit"]},
+  {w:"stingy",m:"adj. 小气的，吝啬的",s:["direct_hit"]},
+  {w:"stock",m:"adj. 老套的，陈腐的；v. 储备；n. 股票，库存",s:["direct_hit"]},
+  {w:"stoic",m:"adj. 坚忍的，泰然自若的；n. 斯多葛派人",s:["direct_hit"]},
+  {w:"stopgap",m:"n. 权宜之计，临时措施",s:["direct_hit"]},
+  {w:"stubborn",m:"adj. 固执的，顽固的，难以处理的",s:["direct_hit"]},
+  {w:"subplot",m:"n. 次要情节，副线",s:["direct_hit"]},
+  {w:"subterfuge",m:"n. 诡计，借口，欺骗手段",s:["direct_hit"]},
+  {w:"subtle",m:"adj. 微妙的，不明显的，精巧的",s:["direct_hit"]},
+  {w:"succinct",m:"adj. 简洁的，简明扼要的",s:["direct_hit"]},
+  {w:"sullen",m:"adj. 愤愤不平的，阴沉的，闷闷不乐的",s:["direct_hit"]},
+  {w:"supercilious",m:"adj. 傲慢的，目空一切的，自大的",s:["direct_hit"]},
+  {w:"superfluous",m:"adj. 多余的，过剩的，不必要的",s:["direct_hit"]},
+  {w:"surfeit",m:"n. 过量，过度；v. 使过饱",s:["direct_hit"]},
+  {w:"surly",m:"adj. 粗鲁的，脾气坏的，无礼的",s:["direct_hit"]},
+  {w:"surreptitious",m:"adj. 秘密的，偷偷摸摸的",s:["direct_hit"]},
+  {w:"suspicious",m:"adj. 可疑的，多疑的，怀疑的",s:["direct_hit"]},
+  {w:"sycophant",m:"n. 谄媚者，马屁精，阿谀奉承者",s:["direct_hit"]},
+  {w:"taciturn",m:"adj. 沉默寡言的，不爱说话的",s:["direct_hit"]},
+  {w:"tactless",m:"adj. 无外交手腕的，不知趣的，失礼的",s:["direct_hit"]},
+  {w:"tardy",m:"adj. 迟缓的，迟到的，行动缓慢的",s:["direct_hit"]},
+  {w:"tarnish",m:"v. 使失去光泽；损害（名誉）；n. 失去光泽",s:["direct_hit"]},
+  {w:"taunting",m:"adj. 嘲弄的，讥讽的",s:["direct_hit"]},
+  {w:"tedious",m:"adj. 冗长乏味的，单调的，令人厌烦的",s:["direct_hit"]},
+  {w:"temper",m:"v. 缓和，调节；n. 性情，脾气",s:["direct_hit"]},
+  {w:"tenacious",m:"adj. 坚持不懈的，顽强的，执着的",s:["direct_hit"]},
+  {w:"tenacity",m:"n. 坚韧，顽强，坚持不懈",s:["direct_hit"]},
+  {w:"tepid",m:"adj. 微温的，不热情的，漠然的",s:["direct_hit"]},
+  {w:"terse",m:"adj. 简洁的，简短的，简明扼要的",s:["direct_hit"]},
+  {w:"tirade",m:"n. 长篇激烈演说，长篇谴责",s:["direct_hit"]},
+  {w:"torment",m:"v./n. 折磨，苦恼，痛苦",s:["direct_hit"]},
+  {w:"tout",m:"v. 吹嘘，宣扬，大力推介",s:["direct_hit"]},
+  {w:"traitorous",m:"adj. 叛逆的，不忠的，背叛的",s:["direct_hit"]},
+  {w:"treacherous",m:"adj. 奸诈的，背叛的；危险的",s:["direct_hit"]},
+  {w:"trifling",m:"adj. 微不足道的，不重要的，轻浮的",s:["direct_hit"]},
+  {w:"trilogy",m:"n. 三部曲，三联剧",s:["direct_hit"]},
+  {w:"trite",m:"adj. 陈腐的，平淡无奇的，老套的",s:["direct_hit"]},
+  {w:"triumvirate",m:"n. 三人执政，三巨头，三头政治",s:["direct_hit"]},
+  {w:"truculent",m:"adj. 好斗的，蛮横的，凶猛的",s:["direct_hit"]},
+  {w:"unconventional",m:"adj. 非传统的，打破惯例的，不落俗套的",s:["direct_hit"]},
+  {w:"uncorroborated",m:"adj. 未经证实的，没有证据支持的",s:["direct_hit"]},
+  {w:"uncouth",m:"adj. 粗俗的，笨拙的，行为举止不雅的",s:["direct_hit"]},
+  {w:"undaunted",m:"adj. 无畏的，不气馁的，勇敢的",s:["direct_hit"]},
+  {w:"underwrite",m:"v. 承保；资助；签字保证",s:["direct_hit"]},
+  {w:"unflappable",m:"adj. 沉着冷静的，不慌不乱的",s:["direct_hit"]},
+  {w:"ungainly",m:"adj. 笨拙的，不雅的，笨重的",s:["direct_hit"]},
+  {w:"unorthodox",m:"adj. 非正统的，不传统的，异于寻常的",s:["direct_hit"]},
+  {w:"unscrupulous",m:"adj. 肆无忌惮的，不道德的，无原则的",s:["direct_hit"]},
+  {w:"unsophisticated",m:"adj. 简单的，不复杂的；缺乏经验的",s:["direct_hit"]},
+  {w:"unwavering",m:"adj. 坚定不移的，毫不动摇的",s:["direct_hit"]},
+  {w:"upbraid",m:"v. 严厉批评，责骂，斥责",s:["direct_hit"]},
+  {w:"uproar",m:"n. 骚动，喧嚣，轩然大波",s:["direct_hit"]},
+  {w:"utopia",m:"n. 乌托邦，理想中的完美社会",s:["direct_hit"]},
+  {w:"vacuous",m:"adj. 空洞的，无意义的，愚蠢的",s:["direct_hit"]},
+  {w:"vague",m:"adj. 模糊的，不清楚的，含糊其辞的",s:["direct_hit"]},
+  {w:"vapid",m:"adj. 无聊的，平淡无味的，缺乏活力的",s:["direct_hit"]},
+  {w:"venal",m:"adj. 贪污的，腐化的，可被贿赂的",s:["direct_hit"]},
+  {w:"verbose",m:"adj. 啰嗦的，话多的，冗长的",s:["direct_hit"]},
+  {w:"verdant",m:"adj. 翠绿的，郁郁葱葱的",s:["direct_hit"]},
+  {w:"vertiginous",m:"adj. 令人眩晕的，旋转的",s:["direct_hit"]},
+  {w:"vertigo",m:"n. 眩晕，晕眩",s:["direct_hit"]},
+  {w:"verve",m:"n. 活力，热情，激情",s:["direct_hit"]},
+  {w:"vigilant",m:"adj. 警觉的，警惕的，小心谨慎的",s:["direct_hit"]},
+  {w:"villainous",m:"adj. 邪恶的，凶恶的，十恶不赦的",s:["direct_hit"]},
+  {w:"virulent",m:"adj. 剧毒的；极其有害的；激烈的",s:["direct_hit"]},
+  {w:"visceral",m:"adj. 发自内心的，本能的；内脏的",s:["direct_hit"]},
+  {w:"vituperative",m:"adj. 辱骂的，斥责的，谩骂的",s:["direct_hit"]},
+  {w:"voluble",m:"adj. 话多的，健谈的，流利的",s:["direct_hit"]},
+  {w:"voluptuous",m:"adj. 感官享乐的，丰满的",s:["direct_hit"]},
+  {w:"voracious",m:"adj. 贪吃的，贪婪的；如饥似渴的",s:["direct_hit"]},
+  {w:"vulgar",m:"adj. 粗俗的，庸俗的，不雅的",s:["direct_hit"]},
+  {w:"wane",m:"v. 减弱，衰退；（月亮）亏缺",s:["direct_hit"]},
+  {w:"watershed",m:"n. 分水岭，关键时刻，转折点",s:["direct_hit"]},
+  {w:"wreckage",m:"n. 残骸，废墟；破坏",s:["direct_hit"]},
+  {w:"wry",m:"adj. 讽刺的，挖苦的；扭曲的",s:["direct_hit"]},
+  {w:"zealot",m:"n. 狂热者，过于热心者，极端主义者",s:["direct_hit"]},
+  {w:"zenith",m:"n. 顶点，最高点，鼎盛时期",s:["direct_hit"]}
+];
+DH_NEW.forEach(v => { if(!seen.has(v.w)){seen.add(v.w);VOCAB.push(v);} });
 
 // =============================================
 // STATE
@@ -946,11 +1889,12 @@ function getStatus(w) { return progress[w] || 'new'; }
 // =============================================
 function switchTab(tab) {
   document.querySelectorAll('.tab').forEach((t,i) => {
-    t.classList.toggle('active', ['browse','flash','quiz','progress'][i] === tab);
+    t.classList.toggle('active', ['browse','flash','quiz','progress','roots'][i] === tab);
   });
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById('tab-'+tab).classList.add('active');
   if(tab === 'progress') renderProgress();
+  if(tab === 'roots') renderRoots();
   updateStats();
 }
 
@@ -1009,73 +1953,192 @@ function renderWordList() {
     const fTxt = freq >= 3 ? `⭐ ${freq}次` : freq >= 2 ? `${freq}次` : '1次';
     const st = getStatus(v.w);
     const dCls = st==='known' ? 'dot-known' : st==='learning' ? 'dot-learning' : 'dot-new';
-    row.innerHTML = `<div class="status-dot ${dCls}"></div><div class="word-en">${v.w}</div><div class="word-zh">${v.m.split(';')[0]}</div><span class="freq-badge ${fCls}">${fTxt}</span>`;
+    const rootPrefix = WORD_ROOT_MAP[v.w];
+    const rootTagHtml = rootPrefix ? `<span class="root-tag" onclick="event.stopPropagation();jumpToRoot('${rootPrefix}')">${rootPrefix}</span>` : '';
+    row.innerHTML = `<div class="status-dot ${dCls}"></div><div class="word-en">${v.w}</div><div class="word-zh">${v.m.split(';')[0]}</div>${rootTagHtml}<span class="freq-badge ${fCls}">${fTxt}</span>`;
     list.appendChild(row);
   });
 }
 
 // =============================================
-// FLASHCARD
+// FLASHCARD v2
 // =============================================
+let fcSettings = { closeOnNav: false, centerDef: false, wordsPerDay: 20 };
+try { const s = localStorage.getItem('fc_settings'); if(s) fcSettings = {...fcSettings, ...JSON.parse(s)}; } catch(e){}
+let fcSortMode = 'default';
+let fcCurrentDay = 1, fcTotalDays = 1;
+let fcFullPool = [];
+
+function fcSaveSettings() {
+  fcSettings.closeOnNav = document.getElementById('fc-close-on-nav').checked;
+  fcSettings.centerDef  = document.getElementById('fc-center-def').checked;
+  try { localStorage.setItem('fc_settings', JSON.stringify(fcSettings)); } catch(e){}
+  const body = document.getElementById('fc-def-body');
+  if(body) body.classList.toggle('centered', fcSettings.centerDef);
+}
+
+function fcLoadSettings() {
+  document.getElementById('fc-close-on-nav').checked = fcSettings.closeOnNav;
+  document.getElementById('fc-center-def').checked   = fcSettings.centerDef;
+}
+
+function fcChangeSortAndRestart() {
+  fcSortMode = document.getElementById('fc-sort').value;
+  startFlash();
+}
+
 function startFlash() {
   let pool = VOCAB.filter(v => flashSrc.size === 0 || v.s.some(s => flashSrc.has(s)));
-  flashQueue = pool.filter(v => getStatus(v.w) !== 'known').sort(() => Math.random()-0.5);
-  if(!flashQueue.length) flashQueue = pool.sort(() => Math.random()-0.5);
-  flashIdx = 0; flashFlipped = false;
-  showCard();
+  switch(fcSortMode) {
+    case 'shuffle_all':   pool = pool.sort(() => Math.random() - 0.5); break;
+    case 'by_status':     pool = pool.sort((a,b) => ({new:0,learning:1,known:2}[getStatus(a.w)]||0) - ({new:0,learning:1,known:2}[getStatus(b.w)]||0)); break;
+    case 'alpha':         pool = pool.sort((a,b) => a.w.localeCompare(b.w)); break;
+    default:              pool = pool.sort((a,b) => (getStatus(a.w)==='known'?1:0) - (getStatus(b.w)==='known'?1:0));
+  }
+  fcFullPool = pool;
+  fcTotalDays = Math.max(1, Math.ceil(pool.length / fcSettings.wordsPerDay));
+  fcCurrentDay = 1;
+  document.getElementById('fc-total-days').textContent = fcTotalDays;
+  document.getElementById('fc-day-input').value = 1;
+  document.getElementById('fc-day-input').max = fcTotalDays;
+  document.getElementById('fc-day-nav').style.display = fcTotalDays > 1 ? 'flex' : 'none';
+  fcLoadDay(1);
+}
+
+function fcLoadDay(day) {
+  fcCurrentDay = Math.max(1, Math.min(fcTotalDays, parseInt(day)||1));
+  document.getElementById('fc-day-input').value = fcCurrentDay;
+  let dayPool = fcFullPool.slice((fcCurrentDay-1)*fcSettings.wordsPerDay, fcCurrentDay*fcSettings.wordsPerDay);
+  if(fcSortMode === 'shuffle_group') dayPool = dayPool.sort(() => Math.random()-0.5);
+  flashQueue = dayPool; flashIdx = 0; flashFlipped = false;
+  if(flashQueue.length) {
+    document.getElementById('fc-hint-msg').style.display = 'none';
+    document.getElementById('fc-card-inner').style.display = 'block';
+    showCard();
+  } else {
+    document.getElementById('fc-hint-msg').style.display = 'block';
+    document.getElementById('fc-hint-msg').textContent = '请选择词汇来源开始练习';
+    document.getElementById('fc-card-inner').style.display = 'none';
+  }
+}
+
+function fcPrevDay() { if(fcCurrentDay > 1) fcLoadDay(fcCurrentDay-1); }
+function fcNextDay() { if(fcCurrentDay < fcTotalDays) fcLoadDay(fcCurrentDay+1); }
+function fcGoToDay(v) { fcLoadDay(v); }
+
+function fcParseMeaning(m) {
+  const match = m.match(/^([a-z./]+\.\s*)/);
+  if(!match) return { pos:'', def:m };
+  return { pos: match[1].trim(), def: m.slice(match[1].length).trim() };
 }
 
 function showCard() {
-  const prog = document.getElementById('flash-progress');
-  if(!flashQueue.length) { prog.textContent = '请选择词汇来源开始练习'; return; }
+  const hint = document.getElementById('fc-hint-msg');
+  const inner = document.getElementById('fc-card-inner');
+  if(!flashQueue.length) { hint.textContent='请选择词汇来源开始练习'; hint.style.display='block'; inner.style.display='none'; return; }
   if(flashIdx >= flashQueue.length) {
-    document.getElementById('card-word').textContent = '🎉 本轮完成！';
-    document.getElementById('card-hint').textContent = '所有词汇已练习一遍';
-    document.getElementById('card-hint').style.display = 'block';
-    document.getElementById('card-meaning').style.display = 'none';
-    document.getElementById('card-btns').style.display = 'none';
-    document.getElementById('card-freq-badge').textContent = '';
-    document.getElementById('card-meta').textContent = '';
-    prog.textContent = '本轮结束';
+    document.getElementById('fc-word').textContent = '🎉 本日完成！';
+    document.getElementById('fc-prog-text').textContent = `${flashQueue.length} / ${flashQueue.length}`;
+    document.getElementById('fc-prog-bar').style.width = '100%';
+    document.getElementById('fc-def-body').classList.remove('visible');
+    document.getElementById('fc-card-meta').textContent = '';
     return;
   }
   const v = flashQueue[flashIdx];
   flashFlipped = false;
-  document.getElementById('card-word').textContent = v.w;
-  document.getElementById('card-hint').textContent = '点击翻面查看释义';
-  document.getElementById('card-hint').style.display = 'block';
-  document.getElementById('card-meaning').style.display = 'none';
-  document.getElementById('card-btns').style.display = 'none';
-  const freq = v.s.length;
-  const fb = document.getElementById('card-freq-badge');
-  if(freq >= 2) {
-    fb.textContent = freq >= 3 ? `⭐ ${freq}次出现` : `${freq}次出现`;
-    fb.style.cssText = freq >= 3 ? 'background:#FAEEDA;color:#854F0B' : 'background:var(--accent-light);color:var(--accent-dark)';
-  } else { fb.textContent = ''; fb.style.cssText = ''; }
-  const srcLabels = v.s.slice(0,2).map(sid => { const s = SOURCES.find(x=>x.id===sid); return s?s.label:sid; });
-  document.getElementById('card-meta').textContent = srcLabels.join(' · ');
-  prog.textContent = `${flashIdx+1} / ${flashQueue.length}`;
+  document.getElementById('fc-word').textContent = v.w;
+  const srcLabels = v.s.slice(0,2).map(sid => { const src = SOURCES.find(x=>x.id===sid); return src?src.label:sid; });
+  document.getElementById('fc-card-meta').textContent = srcLabels.join(' · ');
+  const pct = Math.round((flashIdx / flashQueue.length) * 100);
+  document.getElementById('fc-prog-text').textContent = `${flashIdx+1} / ${flashQueue.length}`;
+  document.getElementById('fc-prog-bar').style.width = pct + '%';
+  // Definition pane
+  const defBody = document.getElementById('fc-def-body');
+  if(fcSettings.closeOnNav) defBody.classList.remove('visible');
+  defBody.classList.toggle('centered', fcSettings.centerDef);
+  // Parse and render definition
+  const { pos, def } = fcParseMeaning(v.m);
+  document.getElementById('fc-pos-label').textContent = pos ? pos.replace(/\.$/,'').toUpperCase() : '';
+  const defList = document.getElementById('fc-def-list');
+  defList.innerHTML = '';
+  def.split(/[；;]/).map(s=>s.trim()).filter(Boolean).forEach(p => {
+    const li = document.createElement('li'); li.textContent = p; defList.appendChild(li);
+  });
+  // Notes
+  document.getElementById('fc-notes').value = localStorage.getItem('fc_note_'+v.w) || '';
 }
 
-function flipCard() {
-  if(flashIdx >= flashQueue.length || flashFlipped) return;
-  flashFlipped = true;
-  const v = flashQueue[flashIdx];
-  document.getElementById('card-hint').style.display = 'none';
-  document.getElementById('card-meaning').textContent = v.m;
-  document.getElementById('card-meaning').style.display = 'block';
-  document.getElementById('card-btns').style.display = 'flex';
+function flipCard() { fcToggleDef(); }   // keep old callers working
+
+function fcToggleDef() {
+  const body = document.getElementById('fc-def-body');
+  body.classList.toggle('visible');
+  flashFlipped = body.classList.contains('visible');
+  body.classList.toggle('centered', fcSettings.centerDef);
+}
+
+function navigateCard(dir) {
+  if(dir === -1 && flashIdx > 0) flashIdx--;
+  else if(dir === 1 && flashIdx < flashQueue.length) flashIdx++;
+  showCard();
 }
 
 function rateCard(score) {
-  if(flashIdx >= flashQueue.length) return;
+  if(!flashQueue.length || flashIdx >= flashQueue.length) return;
   const v = flashQueue[flashIdx];
-  if(score === 0) { progress[v.w] = 'new'; flashQueue.push(v); }
-  else if(score === 1) { progress[v.w] = 'learning'; }
-  else { progress[v.w] = 'known'; streak++; }
-  save(); flashIdx++; flashFlipped = false;
-  showCard(); updateStats();
+  if(score === -1) { progress[v.w]='new'; save(); showCard(); return; }
+  if(score === 0) { progress[v.w]='new'; flashQueue.push(v); }
+  else if(score === 1) { progress[v.w]='learning'; }
+  else { progress[v.w]='known'; streak++; }
+  save(); flashIdx++; flashFlipped=false; showCard(); updateStats();
 }
+
+function fcSpeak() {
+  if(!flashQueue.length || flashIdx >= flashQueue.length) return;
+  speak(flashQueue[flashIdx].w);
+}
+
+function speak(word) {
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(word);
+  utt.lang = 'en-US'; utt.rate = 0.85;
+  window.speechSynthesis.speak(utt);
+}
+
+function fcSaveNote(text) {
+  if(!flashQueue.length || flashIdx >= flashQueue.length) return;
+  const word = flashQueue[flashIdx].w;
+  try { text.trim() ? localStorage.setItem('fc_note_'+word, text) : localStorage.removeItem('fc_note_'+word); } catch(e){}
+}
+
+function fcResetAll() {
+  if(!confirm('确定重置所有学习进度？此操作不可撤销。')) return;
+  progress={}; streak=0; save(); updateStats(); startFlash();
+}
+
+function fcResetDay() {
+  const dayPool = fcFullPool.slice((fcCurrentDay-1)*fcSettings.wordsPerDay, fcCurrentDay*fcSettings.wordsPerDay);
+  dayPool.forEach(v => { delete progress[v.w]; });
+  save(); updateStats(); fcLoadDay(fcCurrentDay);
+}
+
+// Keyboard shortcuts for flash tab
+document.addEventListener('keydown', function(e) {
+  const flashTab = document.getElementById('tab-flash');
+  if(!flashTab || !flashTab.classList.contains('active')) return;
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+  switch(e.key.toLowerCase()) {
+    case 'g': rateCard(2); break;
+    case 'r': rateCard(0); break;
+    case 'w': rateCard(-1); break;
+    case 's': fcSpeak(); break;
+    case 'd': fcToggleDef(); break;
+    case ' ': e.preventDefault(); fcToggleDef(); break;
+    case 'arrowup':   e.preventDefault(); navigateCard(-1); break;
+    case 'arrowdown': e.preventDefault(); navigateCard(1);  break;
+  }
+});
 
 // =============================================
 // AI QUIZ
@@ -1185,6 +2248,84 @@ function renderProgress() {
 }
 
 // =============================================
+// ROOTS
+// =============================================
+let rootsRendered = false;
+
+function renderRoots() {
+  if (rootsRendered) return;
+  rootsRendered = true;
+  const container = document.getElementById('root-accordion');
+  ROOTS_DATA.forEach(root => {
+    const cardId = 'root-' + root.prefix.replace(/[^a-z]/g, '');
+    const wordsHtml = root.words.map(w => {
+      const inVocab = VOCAB.some(v => v.w === w.w);
+      const cls = 'root-word-chip' + (inVocab ? ' in-vocab' : '');
+      const click = inVocab ? `onclick="jumpToWordInBrowse('${w.w}')" title="${w.m}"` : `title="${w.m}"`;
+      return `<span class="${cls}" ${click}>${w.w}</span>`;
+    }).join('');
+    const examplesHtml = root.examples.map(ex =>
+      `<div class="root-ex"><div class="root-ex-en">${ex.en}</div><div class="root-ex-zh">${ex.zh}</div></div>`
+    ).join('');
+    const card = document.createElement('div');
+    card.className = 'root-card';
+    card.id = cardId;
+    card.innerHTML = `
+      <div class="root-card-header" onclick="toggleRootCard(this.parentElement)">
+        <div class="root-prefix" style="color:${root.color}">${root.prefix}</div>
+        <div class="root-hdr-info">
+          <div class="root-hdr-zh">${root.zh}</div>
+          <div class="root-hdr-en">${root.meaning}</div>
+        </div>
+        <div class="root-chevron">▼</div>
+      </div>
+      <div class="root-card-body">
+        <div class="root-note">${root.note}</div>
+        <div class="root-sec-label">例词 · 绿色为词库收录</div>
+        <div class="root-words-wrap">${wordsHtml}</div>
+        <div class="root-sec-label">例句</div>
+        ${examplesHtml}
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function toggleRootCard(card) {
+  card.classList.toggle('open');
+}
+
+function jumpToRoot(prefix) {
+  switchTab('roots');
+  setTimeout(() => {
+    const id = 'root-' + prefix.replace(/[^a-z]/g, '');
+    const card = document.getElementById(id);
+    if (!card) return;
+    if (!card.classList.contains('open')) card.classList.add('open');
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+}
+
+function jumpToWordInBrowse(word) {
+  browseSrc.clear();
+  browseStatus = 'all';
+  buildFilters('browse-src-filters', browseSrc, renderWordList);
+  document.querySelectorAll('[data-st]').forEach(e => e.classList.toggle('on', e.dataset.st === 'all'));
+  renderWordList();
+  switchTab('browse');
+  setTimeout(() => {
+    const rows = document.querySelectorAll('.word-row');
+    for (const row of rows) {
+      if (row.querySelector('.word-en')?.textContent === word) {
+        row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        row.style.outline = '2px solid var(--accent)';
+        setTimeout(() => row.style.outline = '', 1500);
+        break;
+      }
+    }
+  }, 80);
+}
+
+// =============================================
 // STATS
 // =============================================
 function updateStats() {
@@ -1202,6 +2343,7 @@ buildFilters('flash-src-filters', flashSrc, startFlash);
 buildFilters('quiz-src-filters', quizSrc, () => {});
 renderWordList();
 updateStats();
+fcLoadSettings();
 startFlash();
 </script>
 </body>
